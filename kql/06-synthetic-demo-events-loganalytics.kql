@@ -1,6 +1,16 @@
-// Use this only if you ingest the sample CSV into a custom Log Analytics table.
+// Use this only if you ingest sample-data/generated/Logs/synthetic_ai_sandbox_events.csv into a custom Log Analytics table.
 // Suggested custom table name: AISandboxDemo_CL
+// Recommended: a DCR-based custom table (Logs ingestion API or the portal's "New custom log (DCR-based)" wizard),
+// where columns keep the CSV header names (User, Action, ...). Support for the legacy HTTP Data Collector API,
+// which adds type suffixes (User_s, Action_s, ...), ended on 14 September 2026; the query handles both shapes.
 AISandboxDemo_CL
 | extend EventTime = todatetime(TimeGenerated)
-| project EventTime, User_s, Workspace_s, Action_s, Target_s, Result_s, Classification_s
+| extend
+    User = coalesce(tostring(column_ifexists("User", "")), tostring(column_ifexists("User_s", ""))),
+    Workspace = coalesce(tostring(column_ifexists("Workspace", "")), tostring(column_ifexists("Workspace_s", ""))),
+    Action = coalesce(tostring(column_ifexists("Action", "")), tostring(column_ifexists("Action_s", ""))),
+    Target = coalesce(tostring(column_ifexists("Target", "")), tostring(column_ifexists("Target_s", ""))),
+    Result = coalesce(tostring(column_ifexists("Result", "")), tostring(column_ifexists("Result_s", ""))),
+    Classification = coalesce(tostring(column_ifexists("Classification", "")), tostring(column_ifexists("Classification_s", "")))
+| project EventTime, User, Workspace, Action, Target, Result, Classification
 | order by EventTime asc

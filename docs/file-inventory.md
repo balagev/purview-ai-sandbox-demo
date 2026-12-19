@@ -3,8 +3,8 @@
 ## Deployment
 
 - `deploy/main.bicep`: Entry point for Azure deployment.
-- `deploy/modules/storage.bicep`: Storage Account, containers and static website.
-- `deploy/modules/keyvault.bicep`: Key Vault with RBAC authorization.
+- `deploy/modules/storage.bicep`: Storage Account, containers and optional Storage Blob Data Contributor role assignment.
+- `deploy/modules/keyvault.bicep`: Key Vault with RBAC authorization and optional Key Vault Secrets Officer role assignment.
 - `deploy/modules/loganalytics.bicep`: Log Analytics workspace.
 - `deploy/modules/network-private-endpoints.bicep`: Optional private endpoint scaffold.
 - `deploy/main.parameters.json`: ARM parameter file.

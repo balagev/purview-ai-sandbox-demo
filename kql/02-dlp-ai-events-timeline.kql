@@ -2,14 +2,15 @@
 // Works best in Microsoft 365 Defender Advanced Hunting or Sentinel workspaces that receive M365/Purview/Endpoint events.
 let Lookback = 14d;
 let AIDomains = dynamic(["chat.openai.com", "claude.ai", "gemini.google.com", "deepseek.com", "copilot.microsoft.com"]);
-let DlpKeywords = dynamic(["Dlp", "DLP", "Sensitive", "Clipboard", "Upload", "Paste", "Block", "Warn"]);
-union isfuzzy=true DeviceEvents, DeviceFileEvents, CloudAppEvents, OfficeActivity
+// Substring match on purpose: ActionType values are CamelCase (DlpRuleMatch, FileUploaded), so has_any would miss them.
+let DlpKeywordRegex = @"(?i)dlp|sensitive|clipboard|upload|paste|block|warn";
+union withsource=SourceTable isfuzzy=true DeviceEvents, DeviceFileEvents, CloudAppEvents, OfficeActivity
 | extend EventTime = coalesce(todatetime(column_ifexists("Timestamp", datetime(null))), todatetime(column_ifexists("TimeGenerated", datetime(null))))
 | where EventTime >= ago(Lookback)
 | extend Action = coalesce(tostring(column_ifexists("ActionType", "")), tostring(column_ifexists("Operation", "")), tostring(column_ifexists("ActivityType", "")))
 | extend Url = coalesce(tostring(column_ifexists("RemoteUrl", "")), tostring(column_ifexists("DestinationUrl", "")), tostring(column_ifexists("RequestURL", "")), tostring(column_ifexists("ObjectId", "")))
 | extend Account = coalesce(tostring(column_ifexists("AccountUpn", "")), tostring(column_ifexists("UserPrincipalName", "")), tostring(column_ifexists("InitiatingProcessAccountUpn", "")), tostring(column_ifexists("UserId", "")))
-| where Action has_any (DlpKeywords) or Url has_any (AIDomains)
+| where Action matches regex DlpKeywordRegex or Url has_any (AIDomains)
 | extend FileName = tostring(column_ifexists("FileName", ""))
-| project EventTime, Account, Action, FileName, Url, SourceTable=$table, RawEvent=pack_all()
+| project EventTime, Account, Action, FileName, Url, SourceTable, RawEvent=pack_all()
 | order by EventTime asc

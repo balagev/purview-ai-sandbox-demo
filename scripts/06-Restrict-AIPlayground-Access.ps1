@@ -4,6 +4,9 @@ It disables external sharing at site level, removes specified broad principals f
 and adds an approved group or user.
 #>
 param(
+    # Client ID of your own Entra app registration for PnP PowerShell (see README: SharePoint prerequisites).
+    [string]$ClientId = $env:ENTRAID_APP_ID,
+
     [Parameter(Mandatory=$true)]
     [string]$TenantName,
 
@@ -20,11 +23,12 @@ param(
 
 $ErrorActionPreference = "Stop"
 Import-Module PnP.PowerShell -ErrorAction Stop
+if (-not $ClientId) { throw "Pass -ClientId or set ENTRAID_APP_ID. PnP PowerShell needs your own Entra app registration (Register-PnPEntraIDAppForInteractiveLogin)." }
 
 $AdminUrl = "https://$TenantName-admin.sharepoint.com"
 
 Write-Host "Connecting to admin site: $AdminUrl"
-Connect-PnPOnline -Url $AdminUrl -Interactive
+Connect-PnPOnline -Url $AdminUrl -Interactive -ClientId $ClientId
 
 if ($WhatIfMode) {
     Write-Host "WHATIF: Would disable external sharing for $SiteUrl"
@@ -33,7 +37,7 @@ if ($WhatIfMode) {
 }
 
 Write-Host "Connecting to target site: $SiteUrl"
-Connect-PnPOnline -Url $SiteUrl -Interactive
+Connect-PnPOnline -Url $SiteUrl -Interactive -ClientId $ClientId
 $web = Get-PnPWeb -Includes AssociatedMemberGroup
 $membersGroup = $web.AssociatedMemberGroup.Title
 
@@ -45,7 +49,7 @@ foreach ($principal in $BroadPrincipalsToRemove) {
             Remove-PnPGroupMember -LoginName $principal -Group $membersGroup -ErrorAction Stop
             Write-Host "Removed $principal from $membersGroup"
         } catch {
-            Write-Warning "Could not remove $principal from $membersGroup: $($_.Exception.Message)"
+            Write-Warning "Could not remove $principal from ${membersGroup}: $($_.Exception.Message)"
         }
     }
 }

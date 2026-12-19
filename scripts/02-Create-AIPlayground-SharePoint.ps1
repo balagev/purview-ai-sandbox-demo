@@ -3,6 +3,9 @@ Creates the SharePoint AI Playground site and base folders.
 Requires PnP.PowerShell and suitable SharePoint admin permissions.
 #>
 param(
+    # Client ID of your own Entra app registration for PnP PowerShell (see README: SharePoint prerequisites).
+    [string]$ClientId = $env:ENTRAID_APP_ID,
+
     [Parameter(Mandatory=$true)]
     [string]$TenantName,
 
@@ -18,9 +21,10 @@ $ErrorActionPreference = "Stop"
 $AdminUrl = "https://$TenantName-admin.sharepoint.com"
 
 Import-Module PnP.PowerShell -ErrorAction Stop
+if (-not $ClientId) { throw "Pass -ClientId or set ENTRAID_APP_ID. PnP PowerShell needs your own Entra app registration (Register-PnPEntraIDAppForInteractiveLogin)." }
 
 Write-Host "Connecting to SharePoint admin: $AdminUrl"
-Connect-PnPOnline -Url $AdminUrl -Interactive
+Connect-PnPOnline -Url $AdminUrl -Interactive -ClientId $ClientId
 
 $existing = Get-PnPTenantSite -Url $SiteUrl -ErrorAction SilentlyContinue
 if (-not $existing) {
@@ -31,7 +35,7 @@ if (-not $existing) {
 }
 
 Write-Host "Connecting to site: $SiteUrl"
-Connect-PnPOnline -Url $SiteUrl -Interactive
+Connect-PnPOnline -Url $SiteUrl -Interactive -ClientId $ClientId
 
 $folders = @("RAG-Datasets", "FineTune", "Config", "Logs", "HR", "Finance", "Strategy")
 foreach ($folder in $folders) {

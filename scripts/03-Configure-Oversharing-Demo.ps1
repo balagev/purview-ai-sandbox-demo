@@ -8,6 +8,9 @@ Example BroadPrincipalLoginName:
   c:0t.c|tenant|<group-object-id>
 #>
 param(
+    # Client ID of your own Entra app registration for PnP PowerShell (see README: SharePoint prerequisites).
+    [string]$ClientId = $env:ENTRAID_APP_ID,
+
     [Parameter(Mandatory=$true)]
     [string]$SiteUrl,
 
@@ -24,7 +27,8 @@ if (-not $IUnderstandThisCreatesIntentionalOversharing) {
 }
 
 Import-Module PnP.PowerShell -ErrorAction Stop
-Connect-PnPOnline -Url $SiteUrl -Interactive
+if (-not $ClientId) { throw "Pass -ClientId or set ENTRAID_APP_ID. PnP PowerShell needs your own Entra app registration (Register-PnPEntraIDAppForInteractiveLogin)." }
+Connect-PnPOnline -Url $SiteUrl -Interactive -ClientId $ClientId
 
 $web = Get-PnPWeb -Includes AssociatedMemberGroup
 $membersGroup = $web.AssociatedMemberGroup
