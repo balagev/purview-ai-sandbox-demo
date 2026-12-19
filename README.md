@@ -1,7 +1,7 @@
 # Purview AI Sandbox Demo Environment
 
 This repository contains a deployment and demo kit for the **AI Sandbox Breach** scenario used in the article series
-**AI-Ready Data Security: Purview meets Security Copilot** on [blog.balagev.eu](https://blog.balagev.eu).
+**AI-Ready Data Security: Purview meets Security Copilot** on [balagev.eu](https://balagev.eu).
 
 > [!WARNING]
 > **Demo use only.** Run this kit only in a dedicated test tenant and a test Azure subscription.
@@ -204,7 +204,7 @@ Remove `-WhatIfMode` after validating the changes.
 
 | Part | Article | Demo assets |
 |---|---|---|
-| 1 | [The New Threat Model of the AI Era](https://blog.balagev.eu/posts/the-new-threat-model-of-the-ai-era/) | – |
+| 1 | [The New Threat Model of the AI Era](https://balagev.eu/posts/the-new-threat-model-of-the-ai-era/) | – |
 | 2 | The AI Sandbox Breach (coming soon) | `scripts/`, `sample-data/` |
 | 3 | Finding the Problem (coming soon) | `policies/`, `kql/04-*` |
 | 4 | From Signals to Storyline (coming soon) | `copilot-prompts/`, `kql/` |
