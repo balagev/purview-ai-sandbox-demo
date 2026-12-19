@@ -1,0 +1,5 @@
+Support ticket 1001: Customer reports intermittent login failures after conditional access policy change.
+Support ticket 1002: User reports missing permissions for internal knowledge base.
+Support ticket 1003: Synthetic customer requests summary of contract obligations.
+
+This file is fake but represents content that is often copied into AI tools for summarization.

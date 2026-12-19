@@ -1,0 +1,5 @@
+Quarter,RevenueForecast,CostForecast,Comment
+Q1,1250000,760000,"Synthetic finance forecast for AI summarization testing"
+Q2,1320000,790000,"Contains business-sensitive demo values only"
+Q3,1410000,815000,"Use for Purview classification demo"
+Q4,1550000,880000,"Do not use real financial data in this package"

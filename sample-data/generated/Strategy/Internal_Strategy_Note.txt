@@ -1,0 +1,11 @@
+INTERNAL STRATEGY NOTE - SYNTHETIC
+
+This document represents an internal strategy memo for demo purposes.
+It includes fictional market assumptions, synthetic product plans and placeholder customer segments.
+
+Sensitive business context:
+- Possible acquisition target: Contoso Robotics GmbH
+- Planned launch: Project Northstar
+- Internal code name: Blue Falcon
+
+This content is designed to trigger a realistic discussion about prompt-based data movement.

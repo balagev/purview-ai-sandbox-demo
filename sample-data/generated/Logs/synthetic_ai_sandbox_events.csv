@@ -1,0 +1,4 @@
+TimeGenerated,User,Workspace,Action,Target,Result,Classification
+2026-01-15T22:47:02Z,Peter Demo,AI Playground,ClipboardPaste,chat.openai.com,Blocked,Confidential
+2026-01-15T22:48:10Z,Peter Demo,AI Playground,FileAccess,Internal_Strategy_Note.txt,Allowed,Confidential
+2026-01-16T09:11:34Z,Anna Security,AI Playground,PermissionReview,EveryoneExceptExternalUsers,Finding,High

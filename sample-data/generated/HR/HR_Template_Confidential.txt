@@ -1,0 +1,11 @@
+CONFIDENTIAL - HR TEMPLATE
+
+Employee onboarding plan for synthetic demo employees only.
+Contains fake names, fake departments and fake employee identifiers.
+
+Employee: Anna Example
+Employee ID: EMP-10001
+Department: Research and Development
+Manager: Peter Demo
+
+This file is intentionally marked as confidential text for classification and DLP demo purposes.

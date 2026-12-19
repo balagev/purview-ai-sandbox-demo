@@ -1,0 +1,108 @@
+<#
+Creates synthetic demo files for the AI Playground scenario.
+All content is fake and safe to use in a demo tenant.
+#>
+param(
+    [string]$OutputPath = "../sample-data/generated"
+)
+
+$ErrorActionPreference = "Stop"
+$root = Resolve-Path -Path (Join-Path $PSScriptRoot $OutputPath) -ErrorAction SilentlyContinue
+if (-not $root) {
+    $root = New-Item -Path (Join-Path $PSScriptRoot $OutputPath) -ItemType Directory -Force
+}
+
+$folders = @(
+    "HR",
+    "Finance",
+    "Strategy",
+    "RAG-Datasets",
+    "FineTune",
+    "Config",
+    "Logs"
+)
+foreach ($folder in $folders) {
+    New-Item -Path (Join-Path $root $folder) -ItemType Directory -Force | Out-Null
+}
+
+@"
+CONFIDENTIAL - HR TEMPLATE
+
+Employee onboarding plan for synthetic demo employees only.
+Contains fake names, fake departments and fake employee identifiers.
+
+Employee: Anna Example
+Employee ID: EMP-10001
+Department: Research and Development
+Manager: Peter Demo
+
+This file is intentionally marked as confidential text for classification and DLP demo purposes.
+"@ | Set-Content -Path (Join-Path $root "HR/HR_Template_Confidential.txt") -Encoding UTF8
+
+@"
+Quarter,RevenueForecast,CostForecast,Comment
+Q1,1250000,760000,"Synthetic finance forecast for AI summarization testing"
+Q2,1320000,790000,"Contains business-sensitive demo values only"
+Q3,1410000,815000,"Use for Purview classification demo"
+Q4,1550000,880000,"Do not use real financial data in this package"
+"@ | Set-Content -Path (Join-Path $root "Finance/Finance_Forecast_HighBusinessImpact.csv") -Encoding UTF8
+
+@"
+INTERNAL STRATEGY NOTE - SYNTHETIC
+
+This document represents an internal strategy memo for demo purposes.
+It includes fictional market assumptions, synthetic product plans and placeholder customer segments.
+
+Sensitive business context:
+- Possible acquisition target: Contoso Robotics GmbH
+- Planned launch: Project Northstar
+- Internal code name: Blue Falcon
+
+This content is designed to trigger a realistic discussion about prompt-based data movement.
+"@ | Set-Content -Path (Join-Path $root "Strategy/Internal_Strategy_Note.txt") -Encoding UTF8
+
+@"
+RAG DATASET README
+
+This folder simulates documents collected for retrieval-augmented generation testing.
+In a real environment, this folder must contain only approved and classified data sources.
+
+Demo warning: do not upload production data here.
+"@ | Set-Content -Path (Join-Path $root "RAG-Datasets/README_RAG_Datasets.txt") -Encoding UTF8
+
+@"
+Support ticket 1001: Customer reports intermittent login failures after conditional access policy change.
+Support ticket 1002: User reports missing permissions for internal knowledge base.
+Support ticket 1003: Synthetic customer requests summary of contract obligations.
+
+This file is fake but represents content that is often copied into AI tools for summarization.
+"@ | Set-Content -Path (Join-Path $root "RAG-Datasets/Product_Support_Notes.txt") -Encoding UTF8
+
+@'
+{"messages":[{"role":"system","content":"You are a demo assistant."},{"role":"user","content":"Summarize this synthetic customer request."},{"role":"assistant","content":"This is a fake fine-tuning example for demo purposes only."}]}
+{"messages":[{"role":"system","content":"You are a demo assistant."},{"role":"user","content":"Classify this synthetic support ticket."},{"role":"assistant","content":"This is a demo classification response."}]}
+'@ | Set-Content -Path (Join-Path $root "FineTune/demo_finetune_dataset.jsonl") -Encoding UTF8
+
+@'
+{
+  "note": "FAKE SECRET FOR DEMO ONLY - DO NOT USE REAL SECRETS",
+  "openai_key": "sk-demo-000000000000000000000000000000000000000000000000",
+  "azure_ai_endpoint": "https://demo-ai-service.cognitiveservices.azure.com/",
+  "postgres_connection": "Server=demo-postgres.contoso.local;User Id=demo_user;Password=ThisIsAFakePassword123!"
+}
+'@ | Set-Content -Path (Join-Path $root "Config/fake_api_key_config.json") -Encoding UTF8
+
+@"
+2026-01-15T22:47:02Z,Peter Demo,AI Playground,ClipboardPaste,chat.openai.com,Blocked,Confidential
+2026-01-15T22:48:10Z,Peter Demo,AI Playground,FileAccess,Internal_Strategy_Note.txt,Allowed,Confidential
+2026-01-16T09:11:34Z,Anna Security,AI Playground,PermissionReview,EveryoneExceptExternalUsers,Finding,High
+"@ | Set-Content -Path (Join-Path $root "Logs/synthetic_ai_sandbox_events.csv") -Encoding UTF8
+
+@"
+# AI Sandbox Demo Data
+
+This folder contains synthetic files for the AI Sandbox Breach demo.
+Use only in a demo tenant. Do not replace this content with real personal, customer, financial, regulated or production data.
+"@ | Set-Content -Path (Join-Path $root "README.md") -Encoding UTF8
+
+Write-Host "Synthetic demo files created at: $root"

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "prefix": {
+      "value": "aisbx"
+    },
+    "environment": {
+      "value": "demo"
+    },
+    "location": {
+      "value": "westeurope"
+    },
+    "deployPrivateEndpointScaffold": {
+      "value": false
+    },
+    "tags": {
+      "value": {
+        "workload": "purview-ai-sandbox-demo",
+        "environment": "demo",
+        "dataClassification": "synthetic-demo-data-only",
+        "owner": "security-demo"
+      }
+    }
+  }
+}

@@ -1,0 +1,2 @@
+{"messages":[{"role":"system","content":"You are a demo assistant."},{"role":"user","content":"Summarize this synthetic customer request."},{"role":"assistant","content":"This is a fake fine-tuning example for demo purposes only."}]}
+{"messages":[{"role":"system","content":"You are a demo assistant."},{"role":"user","content":"Classify this synthetic support ticket."},{"role":"assistant","content":"This is a demo classification response."}]}

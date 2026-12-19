@@ -1,0 +1,6 @@
+// Use this only if you ingest the sample CSV into a custom Log Analytics table.
+// Suggested custom table name: AISandboxDemo_CL
+AISandboxDemo_CL
+| extend EventTime = todatetime(TimeGenerated)
+| project EventTime, User_s, Workspace_s, Action_s, Target_s, Result_s, Classification_s
+| order by EventTime asc
