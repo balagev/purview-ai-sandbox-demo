@@ -1,0 +1,6 @@
+{
+  "note": "FAKE SECRET FOR DEMO ONLY - DO NOT USE REAL SECRETS",
+  "openai_key": "sk-demo-000000000000000000000000000000000000000000000000",
+  "azure_ai_endpoint": "https://demo-ai-service.cognitiveservices.azure.com/",
+  "postgres_connection": "Server=demo-postgres.contoso.local;User Id=demo_user;Password=ThisIsAFakePassword123!"
+}

@@ -1,0 +1,10 @@
+// SharePoint activity for the AI Playground site.
+// Replace the SiteUrl value.
+let Lookback = 14d;
+let SiteUrl = "https://contoso.sharepoint.com/sites/AI-Playground-Demo";
+OfficeActivity
+| where TimeGenerated >= ago(Lookback)
+| where OfficeWorkload =~ "SharePoint"
+| where Site_Url =~ SiteUrl or ObjectId has "AI-Playground-Demo"
+| project TimeGenerated, UserId, Operation, Site_Url, SourceFileName, SourceRelativeUrl, ObjectId, ClientIP, UserAgent
+| order by TimeGenerated desc

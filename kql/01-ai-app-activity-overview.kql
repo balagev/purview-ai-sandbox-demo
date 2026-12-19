@@ -1,0 +1,42 @@
+// AI app activity overview across common Defender XDR / Sentinel tables.
+// Adjust table names depending on where your tenant stores the data.
+let Lookback = 14d;
+let AIDomains = dynamic([
+  "chat.openai.com",
+  "claude.ai",
+  "gemini.google.com",
+  "copilot.microsoft.com",
+  "deepseek.com"
+]);
+union isfuzzy=true
+    DeviceEvents,
+    DeviceNetworkEvents,
+    DeviceFileEvents,
+    CloudAppEvents,
+    OfficeActivity
+| extend EventTime = coalesce(
+    todatetime(column_ifexists("Timestamp", datetime(null))),
+    todatetime(column_ifexists("TimeGenerated", datetime(null)))
+)
+| where EventTime >= ago(Lookback)
+| extend Url = coalesce(
+    tostring(column_ifexists("RemoteUrl", "")),
+    tostring(column_ifexists("RequestURL", "")),
+    tostring(column_ifexists("DestinationUrl", "")),
+    tostring(column_ifexists("Site_Url", "")),
+    tostring(column_ifexists("ObjectId", ""))
+)
+| where Url has_any (AIDomains)
+| extend Account = coalesce(
+    tostring(column_ifexists("AccountUpn", "")),
+    tostring(column_ifexists("UserPrincipalName", "")),
+    tostring(column_ifexists("InitiatingProcessAccountUpn", "")),
+    tostring(column_ifexists("UserId", ""))
+)
+| extend Action = coalesce(
+    tostring(column_ifexists("ActionType", "")),
+    tostring(column_ifexists("Operation", "")),
+    tostring(column_ifexists("ActivityType", ""))
+)
+| project EventTime, Account, Action, Url, DeviceName=tostring(column_ifexists("DeviceName", "")), FileName=tostring(column_ifexists("FileName", "")), SourceTable=$table
+| order by EventTime desc

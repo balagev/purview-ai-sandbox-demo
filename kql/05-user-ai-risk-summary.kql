@@ -1,0 +1,12 @@
+// User-centric summary for AI-related activity.
+let Lookback = 14d;
+let AIDomains = dynamic(["chat.openai.com", "claude.ai", "gemini.google.com", "copilot.microsoft.com", "deepseek.com"]);
+union isfuzzy=true DeviceEvents, DeviceNetworkEvents, DeviceFileEvents, CloudAppEvents, OfficeActivity
+| extend EventTime = coalesce(todatetime(column_ifexists("Timestamp", datetime(null))), todatetime(column_ifexists("TimeGenerated", datetime(null))))
+| where EventTime >= ago(Lookback)
+| extend Url = coalesce(tostring(column_ifexists("RemoteUrl", "")), tostring(column_ifexists("RequestURL", "")), tostring(column_ifexists("DestinationUrl", "")), tostring(column_ifexists("ObjectId", "")))
+| where Url has_any (AIDomains) or tostring(column_ifexists("ObjectId", "")) has "AI-Playground"
+| extend Account = coalesce(tostring(column_ifexists("AccountUpn", "")), tostring(column_ifexists("UserPrincipalName", "")), tostring(column_ifexists("InitiatingProcessAccountUpn", "")), tostring(column_ifexists("UserId", "")))
+| extend Action = coalesce(tostring(column_ifexists("ActionType", "")), tostring(column_ifexists("Operation", "")), tostring(column_ifexists("ActivityType", "")))
+| summarize FirstSeen=min(EventTime), LastSeen=max(EventTime), EventCount=count(), Actions=make_set(Action, 20), Urls=make_set(Url, 20), Tables=make_set($table, 10) by Account
+| order by EventCount desc

@@ -1,0 +1,46 @@
+{
+  "name": "Block sensitive data sharing to unmanaged AI apps",
+  "status": "design-artifact-not-direct-import",
+  "description": "Conceptual policy design for Purview DLP and Edge for Business AI controls. Create the real policy in the Purview portal or Security & Compliance PowerShell after validating current tenant syntax.",
+  "scope": {
+    "users": "Pilot group first, then expand",
+    "locations": [
+      "Data in browser activity / Microsoft Edge for Business",
+      "Endpoint DLP",
+      "SharePoint Online",
+      "OneDrive for Business"
+    ]
+  },
+  "conditions": {
+    "sensitivityLabels": [
+      "Confidential",
+      "Highly Confidential"
+    ],
+    "sensitiveInformationTypes": [
+      "EU Debit Card Number",
+      "EU National Identification Number",
+      "All Credentials"
+    ],
+    "destinations": [
+      "chat.openai.com",
+      "claude.ai",
+      "gemini.google.com",
+      "copilot.microsoft.com",
+      "deepseek.com"
+    ]
+  },
+  "actions": {
+    "confidential": "warn-and-allow-with-business-justification",
+    "highlyConfidential": "block",
+    "secretsOrCredentials": "block",
+    "audit": true,
+    "userNotification": true,
+    "incidentReport": true
+  },
+  "demoNotes": [
+    "Use fake demo files only.",
+    "Start in audit or test mode if running in a shared tenant.",
+    "For browser-based AI controls, use a managed Windows device and Microsoft Edge for Business.",
+    "Exact PowerShell parameters can vary by workload and tenant rollout; verify with Get-Command -Syntax."
+  ]
+}

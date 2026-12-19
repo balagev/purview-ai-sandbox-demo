@@ -1,0 +1,6 @@
+# Local secrets and outputs
+.env
+*.local.json
+*.pfx
+*.pem
+output/
