@@ -8,7 +8,7 @@ let AIDomains = dynamic([
   "copilot.microsoft.com",
   "deepseek.com"
 ]);
-union isfuzzy=true
+union withsource=SourceTable isfuzzy=true
     DeviceEvents,
     DeviceNetworkEvents,
     DeviceFileEvents,
@@ -38,5 +38,5 @@ union isfuzzy=true
     tostring(column_ifexists("Operation", "")),
     tostring(column_ifexists("ActivityType", ""))
 )
-| project EventTime, Account, Action, Url, DeviceName=tostring(column_ifexists("DeviceName", "")), FileName=tostring(column_ifexists("FileName", "")), SourceTable=$table
+| project EventTime, Account, Action, Url, DeviceName=tostring(column_ifexists("DeviceName", "")), FileName=tostring(column_ifexists("FileName", "")), SourceTable
 | order by EventTime desc

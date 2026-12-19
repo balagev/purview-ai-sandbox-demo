@@ -32,6 +32,9 @@ foreach ($entry in $map.GetEnumerator()) {
           --destination $entry.Value `
           --source $folder `
           --overwrite true | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            throw "Upload to container $($entry.Value) failed. You need Storage Blob Data Contributor on $StorageAccountName (deploy-azure.ps1 assigns it to the signed-in user; role assignments can take a few minutes to apply)."
+        }
     }
 }
 

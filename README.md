@@ -91,6 +91,10 @@ or with Bash:
 ./deploy-azure.sh <subscription-id> rg-purview-ai-sandbox-demo westeurope
 ```
 
+The deployment scripts give the signed-in user **Storage Blob Data Contributor** on the storage account and
+**Key Vault Secrets Officer** on the vault, so that steps 5 and the Key Vault demo work without extra setup.
+Role assignments can take a few minutes to apply.
+
 After deployment, note the output values:
 
 - `storageAccountName`
@@ -108,6 +112,21 @@ From the `scripts` folder:
 The repository already contains generated synthetic sample files, but this script lets you recreate them.
 
 ### 3. Create the SharePoint AI Playground
+
+The SharePoint scripts (02, 03, 04, 06) use PnP.PowerShell 3.x, which needs PowerShell 7.4+ and **your own Entra app registration**
+(the shared "PnP Management Shell" app was retired in September 2024). Create it once per tenant (a Global Administrator
+must consent), then pass its client ID with `-ClientId` or set it in the session:
+
+```powershell
+Install-Module PnP.PowerShell -Scope CurrentUser
+Register-PnPEntraIDAppForInteractiveLogin -ApplicationName "PnP AI Sandbox Demo" -Tenant "contoso.onmicrosoft.com"
+$env:ENTRAID_APP_ID = "<application-client-id>"
+```
+
+`./00-Prerequisites.ps1` checks all of this.
+
+`-TenantName` is the SharePoint tenant name (`<TenantName>.sharepoint.com`), which comes from the tenant's initial
+`*.onmicrosoft.com` domain. It can differ from your sign-in domain if you use a custom domain.
 
 ```powershell
 ./02-Create-AIPlayground-SharePoint.ps1 `

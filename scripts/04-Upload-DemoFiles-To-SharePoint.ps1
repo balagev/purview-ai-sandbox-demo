@@ -3,6 +3,9 @@ Uploads synthetic demo files to the AI Playground SharePoint document library.
 Run 01-Create-DemoFiles.ps1 first.
 #>
 param(
+    # Client ID of your own Entra app registration for PnP PowerShell (see README: SharePoint prerequisites).
+    [string]$ClientId = $env:ENTRAID_APP_ID,
+
     [Parameter(Mandatory=$true)]
     [string]$SiteUrl,
 
@@ -11,9 +14,10 @@ param(
 
 $ErrorActionPreference = "Stop"
 Import-Module PnP.PowerShell -ErrorAction Stop
+if (-not $ClientId) { throw "Pass -ClientId or set ENTRAID_APP_ID. PnP PowerShell needs your own Entra app registration (Register-PnPEntraIDAppForInteractiveLogin)." }
 
 $sourceRoot = Resolve-Path -Path (Join-Path $PSScriptRoot $SourcePath)
-Connect-PnPOnline -Url $SiteUrl -Interactive
+Connect-PnPOnline -Url $SiteUrl -Interactive -ClientId $ClientId
 
 $files = Get-ChildItem -Path $sourceRoot -File -Recurse
 foreach ($file in $files) {

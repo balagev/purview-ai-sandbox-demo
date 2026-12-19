@@ -19,6 +19,9 @@ param location string = resourceGroup().location
 @description('Deploy an optional VNet and private endpoint scaffold for Storage and Key Vault. Leave false for a simple demo.')
 param deployPrivateEndpointScaffold bool = false
 
+@description('Optional Entra object ID of the user who runs the demo scripts. When set, it gets Storage Blob Data Contributor and Key Vault Secrets Officer so that scripts 05 and 07 can write data.')
+param deployerPrincipalId string = ''
+
 @description('Tags applied to all resources.')
 param tags object = {
   workload: 'purview-ai-sandbox-demo'
@@ -37,6 +40,7 @@ module storage './modules/storage.bicep' = {
     environment: environment
     location: location
     tags: tags
+    dataContributorPrincipalId: deployerPrincipalId
   }
 }
 
@@ -47,6 +51,7 @@ module keyVault './modules/keyvault.bicep' = {
     environment: environment
     location: location
     tags: tags
+    operatorPrincipalId: deployerPrincipalId
   }
 }
 
@@ -76,4 +81,4 @@ output keyVaultName string = keyVault.outputs.keyVaultName
 output keyVaultId string = keyVault.outputs.keyVaultId
 output logAnalyticsWorkspaceName string = logAnalytics.outputs.workspaceName
 output logAnalyticsWorkspaceId string = logAnalytics.outputs.workspaceId
-output privateEndpointVnetName string = deployPrivateEndpointScaffold ? privateEndpoints.outputs.vnetName : ''
+output privateEndpointVnetName string = deployPrivateEndpointScaffold ? privateEndpoints!.outputs.vnetName : ''

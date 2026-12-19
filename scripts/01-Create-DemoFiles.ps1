@@ -7,10 +7,8 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$root = Resolve-Path -Path (Join-Path $PSScriptRoot $OutputPath) -ErrorAction SilentlyContinue
-if (-not $root) {
-    $root = New-Item -Path (Join-Path $PSScriptRoot $OutputPath) -ItemType Directory -Force
-}
+$target = if ([IO.Path]::IsPathRooted($OutputPath)) { $OutputPath } else { Join-Path $PSScriptRoot $OutputPath }
+$root = (New-Item -Path $target -ItemType Directory -Force).FullName
 
 $folders = @(
     "HR",
@@ -93,6 +91,7 @@ This file is fake but represents content that is often copied into AI tools for 
 '@ | Set-Content -Path (Join-Path $root "Config/fake_api_key_config.json") -Encoding UTF8
 
 @"
+TimeGenerated,User,Workspace,Action,Target,Result,Classification
 2026-01-15T22:47:02Z,Peter Demo,AI Playground,ClipboardPaste,chat.openai.com,Blocked,Confidential
 2026-01-15T22:48:10Z,Peter Demo,AI Playground,FileAccess,Internal_Strategy_Note.txt,Allowed,Confidential
 2026-01-16T09:11:34Z,Anna Security,AI Playground,PermissionReview,EveryoneExceptExternalUsers,Finding,High
@@ -101,8 +100,9 @@ This file is fake but represents content that is often copied into AI tools for 
 @"
 # AI Sandbox Demo Data
 
-This folder contains synthetic files for the AI Sandbox Breach demo.
-Use only in a demo tenant. Do not replace this content with real personal, customer, financial, regulated or production data.
+Synthetic demo data for the AI Sandbox Breach scenario.
+
+Do not replace this with real personal, customer, financial, regulated, confidential or production data.
 "@ | Set-Content -Path (Join-Path $root "README.md") -Encoding UTF8
 
 Write-Host "Synthetic demo files created at: $root"
