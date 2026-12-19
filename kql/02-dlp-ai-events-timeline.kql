@@ -1,4 +1,5 @@
 // Timeline query for DLP-like AI events.
+// Device* tables need Microsoft Defender for Endpoint; OfficeActivity needs Microsoft Sentinel. Without them only CloudAppEvents returns rows.
 // Works best in Microsoft 365 Defender Advanced Hunting or Sentinel workspaces that receive M365/Purview/Endpoint events.
 let Lookback = 14d;
 let AIDomains = dynamic(["chat.openai.com", "claude.ai", "gemini.google.com", "deepseek.com", "copilot.microsoft.com"]);

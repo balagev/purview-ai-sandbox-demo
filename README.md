@@ -57,6 +57,7 @@ purview-ai-sandbox-demo/
     06-Restrict-AIPlayground-Access.ps1
     07-Create-Sample-KeyVault-Secret.ps1
     08-Connect-CompliancePowerShell.ps1
+    09-Reset-Demo.ps1
   policies/
     dlp-ai-policy-design.json
     purview-dlp-ai-edge-policy-template.ps1
@@ -69,6 +70,7 @@ purview-ai-sandbox-demo/
     04-exposed-secret-file-access.kql
     05-user-ai-risk-summary.kql
     06-synthetic-demo-events-loganalytics.kql
+    07-sharepoint-ai-playground-activity-defender.kql
   copilot-prompts/
     security-copilot-prompts.md
   sample-data/generated/
@@ -150,14 +152,17 @@ $env:ENTRAID_APP_ID = "<application-client-id>"
 
 ### 6. Optional: create intentional oversharing
 
-Use only in a demo tenant.
+Use only in a demo tenant. The built-in *Everyone except external users* claim is what oversharing reports usually flag,
+and it gives every internal test user (for example the user on your test device) access to the files.
 
 ```powershell
 ./03-Configure-Oversharing-Demo.ps1 `
   -SiteUrl "https://contoso.sharepoint.com/sites/AI-Playground-Demo" `
-  -BroadPrincipalLoginName "ai-demo-all-users@contoso.com" `
+  -UseEveryoneExceptExternalUsers `
   -IUnderstandThisCreatesIntentionalOversharing
 ```
+
+To use a specific group instead, pass `-BroadPrincipalLoginName "c:0t.c|tenant|<group-object-id>"`.
 
 ### 7. Configure Purview controls
 
@@ -173,13 +178,25 @@ Recommended approach:
 1. Create or confirm demo labels.
 2. Publish labels to demo users.
 3. Label one generated strategy or HR file as `Confidential`.
-4. Create a DLP rule in audit/test mode.
-5. Move to warn/block only after confirming scope.
-6. Use a managed device and Edge for Business if demonstrating browser-based AI controls.
+4. Create the DLP policy in the Purview portal: **Inline web traffic**, adaptive app scope **All unmanaged AI apps**,
+   location **Edge for Business**, scoped to a pilot group. Start in simulation mode.
+5. Move to block only after confirming scope. In block mode, included users can't open other browsers on managed devices.
+6. Run the paste test from an Intune-managed Windows device in Edge for Business, with the content of
+   `Finance/Supplier_Payment_Details.txt` (it matches *Credit Card Number* and *IBAN*).
+
+> [!NOTE]
+> Pasted text carries no sensitivity label, so the paste test is matched by sensitive information types; labels apply to file uploads.
+> Browser DLP enforces only the [supported AI apps](https://learn.microsoft.com/purview/dlp-browser-dlp-learn#supported-cloud-apps)
+> (for example ChatGPT, Gemini, DeepSeek). Claude is not on that list.
+> Check detection before the demo: `Test-DataClassification -TextToClassify (Get-Content <file> -Raw)`.
 
 ### 8. Run investigation queries
 
 Use the KQL files in `kql/`. Update tenant-specific values, especially the SharePoint site URL and target user UPNs.
+
+- Without Microsoft Sentinel, use `07-sharepoint-ai-playground-activity-defender.kql` in Defender Advanced Hunting instead of `03`.
+- The `Device*` tables used by `01`, `02`, `04` and `05` need Microsoft Defender for Endpoint.
+- Activity can take up to 24 hours to appear. Generate it (open the files, run the paste test) the day before the demo.
 
 ### 9. Use Security Copilot prompts
 
@@ -192,11 +209,23 @@ Use `copilot-prompts/security-copilot-prompts.md` as the demo script.
   -TenantName "contoso" `
   -SiteUrl "https://contoso.sharepoint.com/sites/AI-Playground-Demo" `
   -ApprovedPrincipalLoginName "ai-developers@contoso.com" `
-  -BroadPrincipalsToRemove "ai-demo-all-users@contoso.com" `
+  -RemoveEveryoneExceptExternalUsers `
   -WhatIfMode
 ```
 
-Remove `-WhatIfMode` after validating the changes.
+Remove `-WhatIfMode` after validating the changes. If you used a specific group in step 6, pass it with `-BroadPrincipalsToRemove`.
+
+### 11. Reset for the next run
+
+Remediation is one-way. To run the demo again, restore sharing and oversharing:
+
+```powershell
+./09-Reset-Demo.ps1 `
+  -TenantName "contoso" `
+  -SiteUrl "https://contoso.sharepoint.com/sites/AI-Playground-Demo" `
+  -ApprovedPrincipalLoginName "ai-developers@contoso.com" `
+  -IUnderstandThisCreatesIntentionalOversharing
+```
 
 ## Demo safety rules
 

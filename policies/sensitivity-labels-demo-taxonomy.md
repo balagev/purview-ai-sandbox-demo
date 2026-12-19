@@ -13,4 +13,6 @@ Use this only as a demo design. Do not change production labels without a proper
 
 ## Demo recommendation
 
-For a simple demo, manually label one or two generated files as `Confidential` and one file as `Highly Confidential` from Microsoft 365 apps or the Purview portal. Use those files for the Edge / DLP browser test.
+For a simple demo, manually label one or two generated files as `Confidential` and one file as `Highly Confidential` from Microsoft 365 apps or the Purview portal. Use those files for the Edge / DLP browser **file upload** test. Copied text carries no label, so the paste test relies on sensitive information types.
+
+Label names differ between tenants (for example `General` instead of `Internal`). Map this taxonomy to the labels that already exist.

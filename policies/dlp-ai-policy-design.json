@@ -1,46 +1,55 @@
 {
   "name": "Block sensitive data sharing to unmanaged AI apps",
   "status": "design-artifact-not-direct-import",
-  "description": "Conceptual policy design for Purview DLP and Edge for Business AI controls. Create the real policy in the Purview portal or Security & Compliance PowerShell after validating current tenant syntax.",
+  "description": "Conceptual policy design for Purview DLP and Edge for Business AI controls. Create the real policy in the Purview portal (Data loss prevention > Policies > Create policy > Inline web traffic) after validating current tenant options.",
   "scope": {
-    "users": "Pilot group first, then expand",
+    "users": "Pilot group first, then expand. In block mode, included users can't open other browsers (Chrome without the Purview extension, Firefox) on managed devices.",
+    "devices": "Windows devices managed by Microsoft Intune, using Microsoft Edge for Business",
+    "cloudApps": "Adaptive app scope: All unmanaged AI apps",
     "locations": [
-      "Data in browser activity / Microsoft Edge for Business",
-      "Endpoint DLP",
+      "Edge for Business (inline web traffic)",
       "SharePoint Online",
       "OneDrive for Business"
     ]
   },
   "conditions": {
-    "sensitivityLabels": [
-      "Confidential",
-      "Highly Confidential"
-    ],
     "sensitiveInformationTypes": [
-      "EU Debit Card Number",
-      "EU National Identification Number",
-      "All Credentials"
+      "Credit Card Number",
+      "International Banking Account Number (IBAN)",
+      "All Credential Types",
+      "SQL Server Connection String"
     ],
-    "destinations": [
-      "chat.openai.com",
-      "claude.ai",
+    "sensitivityLabels": {
+      "labels": [
+        "Confidential",
+        "Highly Confidential"
+      ],
+      "appliesTo": "File uploads only. Text that is copied and pasted carries no label, so paste events are matched by sensitive information types."
+    },
+    "destinationsShownInDemo": [
+      "chatgpt.com (ChatGPT consumer)",
       "gemini.google.com",
-      "copilot.microsoft.com",
-      "deepseek.com"
-    ]
+      "chat.deepseek.com"
+    ],
+    "destinationsNote": "Only the apps listed in 'Supported cloud apps' for browser DLP are enforced in Edge. Claude (claude.ai) is not on that list."
   },
   "actions": {
-    "confidential": "warn-and-allow-with-business-justification",
-    "highlyConfidential": "block",
-    "secretsOrCredentials": "block",
+    "textSentToAIApps": "block",
+    "fileUploadedToAIApps": "block",
     "audit": true,
     "userNotification": true,
-    "incidentReport": true
+    "incidentReport": true,
+    "initialMode": "simulation"
+  },
+  "demoContent": {
+    "pasteTest": "sample-data/generated/Finance/Supplier_Payment_Details.txt (matches Credit Card Number and IBAN)",
+    "secretFile": "sample-data/generated/Config/fake_api_key_config.json (matches SQL Server Connection String; the sk-demo key itself matches no built-in type)"
   },
   "demoNotes": [
     "Use fake demo files only.",
-    "Start in audit or test mode if running in a shared tenant.",
-    "For browser-based AI controls, use a managed Windows device and Microsoft Edge for Business.",
-    "Exact PowerShell parameters can vary by workload and tenant rollout; verify with Get-Command -Syntax."
+    "Start in simulation mode, then switch to block.",
+    "Creating the policy makes the Edge management service create the required Intune configuration; allow time for it to reach the test devices.",
+    "Verify detection with Test-DataClassification before the demo.",
+    "Exact options can vary by tenant rollout; verify in the portal."
   ]
 }

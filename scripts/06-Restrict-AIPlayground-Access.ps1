@@ -18,6 +18,9 @@ param(
 
     [string[]]$BroadPrincipalsToRemove = @(),
 
+    # Also remove the built-in "Everyone except external users" claim (added by 03 -UseEveryoneExceptExternalUsers).
+    [switch]$RemoveEveryoneExceptExternalUsers,
+
     [switch]$WhatIfMode
 )
 
@@ -40,6 +43,10 @@ Write-Host "Connecting to target site: $SiteUrl"
 Connect-PnPOnline -Url $SiteUrl -Interactive -ClientId $ClientId
 $web = Get-PnPWeb -Includes AssociatedMemberGroup
 $membersGroup = $web.AssociatedMemberGroup.Title
+
+if ($RemoveEveryoneExceptExternalUsers) {
+    $BroadPrincipalsToRemove += "c:0-.f|rolemanager|spo-grid-all-users/$(Get-PnPTenantId)"
+}
 
 foreach ($principal in $BroadPrincipalsToRemove) {
     if ($WhatIfMode) {

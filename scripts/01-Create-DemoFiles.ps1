@@ -45,6 +45,20 @@ Q3,1410000,815000,"Use for Purview classification demo"
 Q4,1550000,880000,"Do not use real financial data in this package"
 "@ | Set-Content -Path (Join-Path $root "Finance/Finance_Forecast_HighBusinessImpact.csv") -Encoding UTF8
 
+# Text for the Edge DLP paste demo. Uses documented test values (Visa test card, IBAN example from the IBAN standard)
+# so that the built-in Credit Card Number and IBAN sensitive information types match with high confidence.
+@"
+SUPPLIER PAYMENT DETAILS - SYNTHETIC TEST DATA
+
+Supplier: Contoso Robotics GmbH
+Supplier bank account IBAN: DE89 3704 0044 0532 0130 00, BIC: COBADEFFXXX
+
+Corporate payment card on file: Visa 4111 1111 1111 1111, expiry 12/29, CVV 123.
+Card holder: Anna Example
+
+These are public test values. They are not real accounts or cards.
+"@ | Set-Content -Path (Join-Path $root "Finance/Supplier_Payment_Details.txt") -Encoding UTF8
+
 @"
 INTERNAL STRATEGY NOTE - SYNTHETIC
 

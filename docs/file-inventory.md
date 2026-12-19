@@ -23,6 +23,7 @@
 - `06-Restrict-AIPlayground-Access.ps1`: Remediation script.
 - `07-Create-Sample-KeyVault-Secret.ps1`: Creates fake secret in Key Vault.
 - `08-Connect-CompliancePowerShell.ps1`: Connects to Security & Compliance PowerShell.
+- `09-Reset-Demo.ps1`: Restores sharing and oversharing so the demo can be run again.
 
 ## Policies
 
@@ -39,6 +40,7 @@
 - `04-exposed-secret-file-access.kql`
 - `05-user-ai-risk-summary.kql`
 - `06-synthetic-demo-events-loganalytics.kql`
+- `07-sharepoint-ai-playground-activity-defender.kql`: AI Playground SharePoint activity in Defender Advanced Hunting (no Sentinel needed)
 
 ## Copilot prompts
 
