@@ -1,0 +1,16 @@
+// SharePoint activity for the AI Playground site in Microsoft Defender XDR Advanced Hunting.
+// Use this instead of 03 when you don't have Microsoft Sentinel (OfficeActivity exists only in Sentinel / Log Analytics).
+// CloudAppEvents is filled by the Microsoft 365 app connector of Microsoft Defender for Cloud Apps.
+// Replace the SiteName value.
+let Lookback = 14d;
+let SiteName = "AI-Playground-Demo";
+CloudAppEvents
+| where Timestamp >= ago(Lookback)
+| where Application in ("Microsoft SharePoint Online", "Microsoft OneDrive for Business")
+| extend SiteUrl = tostring(RawEventData.SiteUrl),
+         ObjectUrl = tostring(RawEventData.ObjectId),
+         FileName = tostring(RawEventData.SourceFileName),
+         UserId = tostring(RawEventData.UserId)
+| where SiteUrl has SiteName or ObjectUrl has SiteName
+| project Timestamp, UserId, AccountDisplayName, ActionType, FileName, ObjectUrl, IPAddress
+| order by Timestamp desc

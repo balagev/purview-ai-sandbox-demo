@@ -1,4 +1,5 @@
 // AI app activity overview across common Defender XDR / Sentinel tables.
+// Device* tables need Microsoft Defender for Endpoint; OfficeActivity needs Microsoft Sentinel. Without them only CloudAppEvents returns rows.
 // Adjust table names depending on where your tenant stores the data.
 let Lookback = 14d;
 let AIDomains = dynamic([

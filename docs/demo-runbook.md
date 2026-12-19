@@ -38,7 +38,13 @@ Show or discuss:
 
 ### Stage 4: DLP / Edge control
 
-From a managed test device, attempt to paste labeled sensitive content into an unmanaged AI app. Show the warn/block experience if configured.
+From an Intune-managed Windows test device, sign in to Edge for Business as a pilot user, open
+`Finance/Supplier_Payment_Details.txt` in the AI Playground, copy its content and paste it into ChatGPT or Gemini.
+Show the block experience, then the event in Activity explorer.
+
+- Paste events are matched by sensitive information types (here *Credit Card Number* and *IBAN*), not by labels.
+- Labels apply when a labeled file is uploaded to the AI app.
+- Claude isn't a supported app for browser DLP; use ChatGPT, Gemini or DeepSeek.
 
 ### Stage 5: Investigation
 

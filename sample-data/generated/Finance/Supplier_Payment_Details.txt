@@ -1,0 +1,9 @@
+SUPPLIER PAYMENT DETAILS - SYNTHETIC TEST DATA
+
+Supplier: Contoso Robotics GmbH
+Supplier bank account IBAN: DE89 3704 0044 0532 0130 00, BIC: COBADEFFXXX
+
+Corporate payment card on file: Visa 4111 1111 1111 1111, expiry 12/29, CVV 123.
+Card holder: Anna Example
+
+These are public test values. They are not real accounts or cards.
