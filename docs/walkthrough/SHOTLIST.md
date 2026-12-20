@@ -52,7 +52,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | `p5-01-remediation-whatif` | PowerShell 7 terminal | `06-Restrict-AIPlayground-Access.ps1 -WhatIfMode` output | |
 | `p5-02-site-members-after` | SharePoint → AI Playground Demo → Site permissions | The Members group after remediation: approved group only | ✔ |
 | `p5-03-keyvault-secret` | Azure portal → Key Vault → Objects → Secrets | `demo-openai-key-fake` stored in Key Vault | |
-| `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text upload blocked, simulation mode | ✔ |
+| `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text and file sharing blocked, policy mode | ✔ |
 | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
 | `p5-06-endpoint-dlp-paste` | **Optional, skip if Endpoint DLP isn't available** (for example in an E5 Developer tenant without device onboarding). Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
 | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT | ✔ |

@@ -59,15 +59,25 @@ Key Vault instead. If you skipped it in Part 2:
 
 ## Step 4: Block sensitive prompts in Microsoft Edge for Business
 
-Purview portal → **Data loss prevention** → **Policies** → **+ Create policy** → **Inline web traffic** → **Custom policy**:
+Purview portal → **Data loss prevention** → **Policies** → **+ Create policy** → **Inline web traffic** →
+**Categories: Custom** → **Regulations: Custom policy**:
 
-1. Name: *DEMO - Block sensitive data to unmanaged AI apps in Edge*.
-2. Where to apply: **Edge for Business** → **Adaptive app scopes** → **All unmanaged AI apps**, scoped to the demo users.
-3. Rule condition: **Content contains** → **Sensitive info types** → *Credit Card Number* and *International Banking Account Number (IBAN)*.
-4. Action: **Restrict browser and network activities** → **Text upload: Block** and **File upload: Block**.
-5. Alerts: send an alert every time the rule matches (the Part 4 investigation needs alerts).
-6. Mode: **Run the policy in simulation mode** first, check activity explorer, then **Turn it on**.
-   In block mode, included users can't open other browsers on managed devices, so scope the policy to a pilot group.
+1. Name: *DEMO - Block sensitive data to unmanaged AI apps in Edge* (policies can't be renamed later).
+2. Apps: **+ Add cloud apps** → **Adaptive app scopes** → **All unmanaged AI apps** → **Add**. Then **Edit scope** →
+   **Include only specific** → add your pilot group of demo users.
+3. Where to enforce: **Edge for Business**.
+4. Rules: **Create or customize advanced DLP rules** → **+ Create rule**. Condition: **Content contains** → **Sensitive info types** →
+   *Credit Card Number* and *International Banking Account Number (IBAN)*.
+5. Action: **Restrict browser and network activities** → **Text sent to or shared with cloud or AI apps: Block** and
+   **File uploaded to or shared with cloud or AI app: Block**.
+6. Incident reports: turn on **Send an alert to admins when a rule match occurs** (the Part 4 investigation needs alerts).
+7. Mode: **Run the policy in simulation mode** first, check activity explorer, then **Turn it on**. Simulation mode doesn't block,
+   so the block message in the next screenshot needs the policy turned on.
+
+Saving the policy makes the Microsoft Edge management service create the Edge configuration policies, Intune policies and
+security groups that activate it (this needs the Edge and Intune administrator roles). If Purview shows a sync error, resync in the
+Microsoft 365 admin center → **Settings** → **Microsoft Edge** → **Monitoring** → **Microsoft Purview DLP protections** → **Sync now**.
+In block mode, included users can't open other browsers (and some AI apps in Chrome) on managed devices, so keep the scope to a pilot group.
 
 Check the prerequisites in Microsoft's guide:
 [Help prevent sharing via Microsoft Edge for Business to unmanaged AI apps](https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge).
