@@ -79,6 +79,14 @@ security groups that activate it (this needs the Edge and Intune administrator r
 Microsoft 365 admin center → **Settings** → **Microsoft Edge** → **Monitoring** → **Microsoft Purview DLP protections** → **Sync now**.
 In block mode, included users can't open other browsers (and some AI apps in Chrome) on managed devices, so keep the scope to a pilot group.
 
+> [!IMPORTANT]
+> **Review the DLP policies that already exist in the tenant before you test.** Older policies can win over the demo policy.
+> Endpoint DLP policies take priority over Edge for Business policies when both cover the same user and activity, so an older
+> Endpoint DLP policy that only *audits* pastes to AI sites stops the demo policy from blocking. The one-click *DSPM for AI* policies
+> (for example *DSPM for AI: Detect sensitive info added to AI sites*) are a common case: they cover all users and all devices.
+> Exclude the demo users from such policies, or delete the policies if the tenant is only for testing. Check the remaining
+> auto-labeling policies and custom sensitive info types as well, so that they don't add noise to activity explorer and content explorer.
+
 Check the prerequisites in Microsoft's guide:
 [Help prevent sharing via Microsoft Edge for Business to unmanaged AI apps](https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge).
 
@@ -86,6 +94,8 @@ Check the prerequisites in Microsoft's guide:
 *Microsoft Purview portal: the Edge for Business policy for unmanaged AI apps.*
 
 Test it: on the test device, copy the content of `Supplier_Payment_Details.txt` and paste it into chatgpt.com in Edge.
+Microsoft notes that some AI apps, including ChatGPT, can send content in encoded form, which can affect enforcement; if the paste isn't
+blocked there, try gemini.google.com. Policy changes can take about an hour to reach the device.
 
 ![Paste blocked in Edge](images/part-5/p5-05-edge-paste-blocked.png)
 *Microsoft Edge for Business: the prompt is blocked before it leaves the browser.*
@@ -93,7 +103,10 @@ Test it: on the test device, copy the content of `Supplier_Payment_Details.txt` 
 ## Step 5 (optional): Add Endpoint DLP for other browsers
 
 For devices onboarded to Purview, Endpoint DLP covers Edge, Chrome and Firefox (Chrome and Firefox need the Purview extension).
-Skip this step if Endpoint DLP isn't available in your tenant, for example in an E5 Developer tenant without device onboarding.
+Skip this step if your test devices aren't onboarded to Purview. Check the onboarded devices in Purview portal → **Settings** →
+**Device onboarding** → **Devices**.
+Remember that an Endpoint DLP policy takes priority over the Edge for Business policy from step 4 for the same users and activities:
+if both apply, use **Block** (or **Block with override**) here too, or the Edge block message won't appear.
 
 1. Purview portal → **Settings** → **Data loss prevention** → **Endpoint DLP settings** → **Browser and domain restrictions to sensitive data** →
    **Sensitive service domain groups** → create *Unmanaged AI apps* with `chatgpt.com`, `*.openai.com`, `gemini.google.com`, `chat.deepseek.com`.
