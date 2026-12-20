@@ -10,13 +10,13 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 
 | ID | Where | What to show | Blog |
 | --- | --- | --- | --- |
-| `p2-01-azure-resource-group` | Azure portal → Resource groups → `rg-purview-ai-sandbox-demo` → Overview | The deployed resources: storage account, Key Vault, Log Analytics workspace | |
+| `p2-01-azure-resource-group` | Azure portal → Resource groups → your demo resource group (for example `rg-purview-ai-sandbox-demo`) → Overview | The deployed resources: storage account, Key Vault, Log Analytics workspace | |
 | `p2-02-storage-containers` | Azure portal → storage account → Data storage → Containers | The four containers: `sandbox-docs`, `rag-datasets`, `fine-tune`, `security-logs` | |
 | `p2-03-sharepoint-site-library` | SharePoint → AI Playground Demo site → Documents | The library with the folders HR, Finance, Strategy, RAG-Datasets, FineTune, Config, Logs | ✔ |
 | `p2-04-config-file-fake-key` | SharePoint → Documents → Config → `fake_api_key_config.json` (preview) | The fake API key and the fake connection string in the file | ✔ |
 | `p2-05-site-members-broad-group` | SharePoint → AI Playground Demo → Settings (gear) → Site permissions | *Everyone except external users* in the Members group (the intentional oversharing) | ✔ |
-| `p2-06-purview-labels` | Purview portal → Information Protection → Sensitivity labels | The demo label taxonomy (Public, Internal, Confidential, Highly Confidential) | |
-| `p2-07-file-labeled-confidential` | SharePoint → Documents → Strategy (Sensitivity column visible) | `Internal_Strategy_Note.txt` or its Word copy showing the Confidential label | |
+| `p2-06-purview-labels` | Purview portal → Information Protection → Sensitivity labels | The label list (Public, General, Confidential and Highly Confidential with their sublabels; names vary by tenant) | |
+| `p2-07-file-labeled-confidential` | SharePoint → Documents → Strategy (Sensitivity column visible) | `Internal_Strategy_Note.docx` with the Confidential label (`.txt` files can't be labeled) | |
 | `p2-08-test-dataclassification` | PowerShell 7 (Security & Compliance) | `Test-DataClassification` output for `Supplier_Payment_Details.txt`: Credit Card Number and IBAN | |
 | `p2-09-edge-paste-blocked` | Microsoft Edge for Business on the test device → chatgpt.com | The block message when pasting the supplier payment details into the prompt (same image as `p5-05`) | ✔ |
 
@@ -54,7 +54,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | `p5-03-keyvault-secret` | Azure portal → Key Vault → Objects → Secrets | `demo-openai-key-fake` stored in Key Vault | |
 | `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text upload blocked, simulation mode | ✔ |
 | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
-| `p5-06-endpoint-dlp-paste` | Purview portal → Data loss prevention → Policies → the Devices policy → rule actions (optional, needs device onboarding) | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
+| `p5-06-endpoint-dlp-paste` | **Optional, skip if Endpoint DLP isn't available** (for example in an E5 Developer tenant without device onboarding). Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
 | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT | ✔ |
 | `p5-08-copilot-remediation-plan` | Security Copilot → prompt 6 (remediation plan) | The generated remediation plan | |
 
@@ -73,3 +73,9 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
   source file. Use `Finance/Supplier_Payment_Details.txt` (Credit Card Number and IBAN), and paste into a supported AI app such as ChatGPT.
 - **Reset:** after the remediation shots in Part 5, run `scripts/09-Reset-Demo.ps1` if you need to retake Part 2 or Part 3 shots.
 - **Security Copilot:** confirm that Security Copilot is available in the tenant before Part 4 (included in Microsoft 365 E5/E7, or provisioned SCUs).
+  Shots `p4-01` to `p4-06` and `p5-08` depend on it.
+- **Defender data:** `p4-07` and `p4-08` need the Microsoft 365 connector of Defender for Cloud Apps, so that `CloudAppEvents` is populated.
+- **Agents:** `p3-06`, `p6-01` and `p6-02` need AI agents in the tenant. Skip them if there are none.
+- **Order:** take the Part 2 and Part 3 shots first, while the tenant is in its "broken" state. Start the custom data risk assessment early:
+  assessment results and content explorer indexing can take a few days. Then take the Part 5 remediation shots, and run
+  `scripts/09-Reset-Demo.ps1` if you need to retake earlier shots.
