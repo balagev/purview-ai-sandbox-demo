@@ -22,11 +22,12 @@ The **Posture** page shows the data security objectives. Open **Prevent overshar
 
 DSPM → **Discover** → **Data risk assessments** → **Create custom assessment**.
 
-1. Name it *AI Playground Demo assessment*.
-2. Users: all users, or the demo users.
-3. Data sources: SharePoint, then select the *AI Playground Demo* site.
-4. Scan level: start with the default. Item-level scanning needs a one-time Entra app setup (see the wizard).
-5. Run the assessment and wait until the status shows **Completed**.
+1. **Basic details:** name it *AI Playground Demo assessment*.
+2. **Scan level:** keep **Source-level**. Item-level scanning needs a one-time Entra app setup and only flags items that have
+   sharing links, which the demo doesn't use.
+3. **Data sources:** SharePoint, then select the *AI Playground Demo* site.
+4. **Review and run:** select **Save and run**. The wizard has no user selection: the assessment checks oversharing across all users.
+5. Wait until the status shows **Completed**. This can take up to 48 hours.
 
 <!-- pending-screenshot images/part-3/p3-02-dra-create-custom.png | Create a custom data risk assessment | *Microsoft Purview portal: creating the custom assessment.* -->
 
