@@ -56,6 +56,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | `p5-04b-rule-conditions` | DLP policy wizard → **Advanced DLP rules** → edit the rule | Conditions: Credit Card Number and IBAN | |
 | `p5-04b2-rule-activities-actions` | Same rule, scrolled down | Activities (text and file sharing to cloud or AI apps) and the **Block** action | |
 | `p5-04c-policy-mode` | DLP policy wizard → **Policy mode** | *Run the policy in simulation mode* selected | |
+| `p5-04c2-policy-mode-on` | DLP policy → edit → **Policy mode** | *Turn the policy on immediately* selected (needed for the block test) | |
 | `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text and file sharing blocked, policy mode | ✔ |
 | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
 | `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview.** Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
