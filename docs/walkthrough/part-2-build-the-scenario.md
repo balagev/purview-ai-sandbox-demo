@@ -149,6 +149,12 @@ Connect-IPPSSession -UserPrincipalName "admin@<tenant>.onmicrosoft.com"
 ![Test-DataClassification output](images/part-2/p2-08-test-dataclassification.png)
 *PowerShell 7: the test file matches Credit Card Number and IBAN.*
 
+> [!NOTE]
+> Your classification results can differ from the screenshot. Microsoft updates the built-in sensitive information types, so the
+> list of matches, the confidence levels and the counts can change between tenants and over time. In the validation run the same
+> text also matched *Japanese My Number Personal*, a false positive. What matters for the demo is that *Credit Card Number* and
+> *IBAN* match with high confidence; if they don't, adjust the DLP rule to the types that do match in your tenant.
+
 Configure the Edge policy from the [Part 5 walkthrough, step 4](part-5-respond.md#step-4-block-sensitive-prompts-in-microsoft-edge-for-business),
 then run the paste test:
 
