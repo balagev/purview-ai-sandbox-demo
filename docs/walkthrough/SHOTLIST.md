@@ -54,7 +54,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | `p5-03-keyvault-secret` | Azure portal → Key Vault → Objects → Secrets | `demo-openai-key-fake` stored in Key Vault | |
 | `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text and file sharing blocked, policy mode | ✔ |
 | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
-| `p5-06-endpoint-dlp-paste` | **Optional, skip if Endpoint DLP isn't available** (for example in an E5 Developer tenant without device onboarding). Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
+| `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview.** Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
 | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT | ✔ |
 | `p5-08-copilot-remediation-plan` | Security Copilot → prompt 6 (remediation plan) | The generated remediation plan | |
 
@@ -71,6 +71,8 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
   matched nothing. If your tenant shows a different SIT, update the article caption.
 - **Paste to browser:** Endpoint DLP and Edge evaluate the pasted *text* against sensitive information types, not the label of the
   source file. Use `Finance/Supplier_Payment_Details.txt` (Credit Card Number and IBAN), and paste into a supported AI app such as ChatGPT.
+- **Existing policies:** before the paste test, review the DLP policies already in the tenant. An older Endpoint DLP policy
+  (for example a one-click *DSPM for AI* policy that only audits) takes priority over the Edge policy and stops the block message.
 - **Reset:** after the remediation shots in Part 5, run `scripts/09-Reset-Demo.ps1` if you need to retake Part 2 or Part 3 shots.
 - **Security Copilot:** confirm that Security Copilot is available in the tenant before Part 4 (included in Microsoft 365 E5/E7, or provisioned SCUs).
   Shots `p4-01` to `p4-06` and `p5-08` depend on it.
