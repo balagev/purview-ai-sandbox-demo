@@ -77,8 +77,11 @@ Purview portal → **Data loss prevention** → **Policies** → **+ Create poli
 ![Apps step: All unmanaged AI apps and Edge for Business](images/part-5/p5-04a-cloud-apps-scope.png)
 *Microsoft Purview portal: where the policy applies.*
 
-![Rule conditions and actions](images/part-5/p5-04b-rule-conditions-actions.png)
-*Microsoft Purview portal: the rule with the payment SITs and the blocked text and file sharing.*
+![Rule conditions](images/part-5/p5-04b-rule-conditions.png)
+*Microsoft Purview portal: the rule matches Credit Card Number and IBAN.*
+
+![Rule activities and actions](images/part-5/p5-04b2-rule-activities-actions.png)
+*Microsoft Purview portal: text and file sharing to AI apps is blocked.*
 
 ![Policy mode: simulation](images/part-5/p5-04c-policy-mode.png)
 *Microsoft Purview portal: start in simulation mode.*
