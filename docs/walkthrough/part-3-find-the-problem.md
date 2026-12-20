@@ -67,6 +67,7 @@ Purview portal → **Data classification** → **Content explorer**. Search the 
 > [!NOTE]
 > Credential SITs need an E5-level license. In the validation run the fake connection string matched *SQL Server Connection String*;
 > the shortened fake OpenAI key matched nothing. Check your own tenant with `Test-DataClassification`.
+> Classification results can differ between tenants and over time, as Microsoft updates the built-in types.
 
 ## Step 4: See the AI activity
 
