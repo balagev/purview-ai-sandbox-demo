@@ -14,7 +14,9 @@ so that audit and classification data is available. A custom data risk assessmen
 ## Step 1: Open DSPM and the objectives
 
 Purview portal → **DSPM**. If this is the first visit, complete **Getting started** (turn on auditing and analytics if prompted).
-The **Posture** page shows the data security objectives. Open **Prevent oversharing of sensitive data**.
+The **Posture** page shows the data security objectives. On the **Prevent oversharing of sensitive data** card, select
+**View remediation plan**: the first action is a data risk assessment, which you create in the next step. Skip
+*Create a default sensitivity label*: a default label would label the demo files and hide the oversharing problem.
 
 <!-- pending-screenshot images/part-3/p3-01-dspm-posture-objectives.png | DSPM objectives | *Microsoft Purview portal, DSPM: data security objectives.* -->
 
