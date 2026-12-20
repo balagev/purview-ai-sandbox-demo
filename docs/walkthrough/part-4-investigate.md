@@ -16,16 +16,14 @@ and Security Copilot must be available in the tenant (included with Microsoft 36
 Open [securitycopilot.microsoft.com](https://securitycopilot.microsoft.com) → **Settings** → **Plugins** and make sure
 **Microsoft Purview** is turned on.
 
-![Security Copilot plugins](images/part-4/p4-01-copilot-availability.png)
-*Security Copilot: the Microsoft Purview plugin.*
+<!-- pending-screenshot images/part-4/p4-01-copilot-availability.png | Security Copilot plugins | *Security Copilot: the Microsoft Purview plugin.* -->
 
 ## Step 2: Summarize the DLP alert in Purview
 
 Purview portal → **Data loss prevention** → **Alerts** → open the alert for the AI Playground paste or file events →
 use the **Security Copilot** summary in the alert pane.
 
-![Embedded Security Copilot summary](images/part-4/p4-02-dlp-alert-copilot-summary.png)
-*Microsoft Purview portal: Security Copilot summarizes the DLP alert.*
+<!-- pending-screenshot images/part-4/p4-02-dlp-alert-copilot-summary.png | Embedded Security Copilot summary | *Microsoft Purview portal: Security Copilot summarizes the DLP alert.* -->
 
 ## Step 3: Build the storyline with prompts
 
@@ -40,11 +38,9 @@ Replace the placeholders with your site URL and demo user.
 5. Intent assessment
 6. Remediation plan (used again in Part 5)
 
-![Risk summary](images/part-4/p4-03-copilot-risk-summary.png)
-*Security Copilot: risk summary for the AI Playground.*
+<!-- pending-screenshot images/part-4/p4-03-copilot-risk-summary.png | Risk summary | *Security Copilot: risk summary for the AI Playground.* -->
 
-![Timeline](images/part-4/p4-04-copilot-timeline.png)
-*Security Copilot: the reconstructed timeline.*
+<!-- pending-screenshot images/part-4/p4-04-copilot-timeline.png | Timeline | *Security Copilot: the reconstructed timeline.* -->
 
 > [!TIP]
 > Output depends on the enabled plugins and on what was logged. Run the flow once before you present, and keep these screenshots as a fallback.
@@ -54,22 +50,19 @@ Replace the placeholders with your site URL and demo user.
 Purview portal → **Agents** → **Explore agents** → **Triage Agent in Data Loss Prevention** → set it up:
 choose the policies, the alert timeframe, and whether it runs on a schedule. Then select **Start**.
 
-![Triage agent setup](images/part-4/p4-05-triage-agent-setup.png)
-*Microsoft Purview portal: DLP Triage Agent settings.*
+<!-- pending-screenshot images/part-4/p4-05-triage-agent-setup.png | Triage agent setup | *Microsoft Purview portal: DLP Triage Agent settings.* -->
 
 When the agent has run, go to **Data loss prevention** → **Alerts** and switch the toggle to **Alert Triage Agent**.
 Alerts are grouped into **Needs attention**, **Less urgent** and **Not categorized**.
 
-![Triage agent queue](images/part-4/p4-06-triage-agent-queue.png)
-*Microsoft Purview portal: the alert queue sorted by the Triage Agent.*
+<!-- pending-screenshot images/part-4/p4-06-triage-agent-queue.png | Triage agent queue | *Microsoft Purview portal: the alert queue sorted by the Triage Agent.* -->
 
 ## Step 5: See the incident in Defender
 
 Defender portal → **Investigation & response** → **Incidents & alerts** → **Incidents** → **Filters** →
 **Service source: Data Loss Prevention**. Related DLP alerts are grouped into one incident.
 
-![Defender incident](images/part-4/p4-07-defender-incident.png)
-*Microsoft Defender portal: the incident that groups the demo DLP alerts.*
+<!-- pending-screenshot images/part-4/p4-07-defender-incident.png | Defender incident | *Microsoft Defender portal: the incident that groups the demo DLP alerts.* -->
 
 <details>
 <summary>KQL alternative: Advanced hunting</summary>
@@ -79,8 +72,7 @@ Defender portal → **Investigation & response** → **Hunting** → **Advanced 
 to see the activity in the AI Playground (it uses `CloudAppEvents` and needs no Sentinel).
 With Microsoft Defender for Endpoint, [`kql/02-dlp-ai-events-timeline.kql`](../../kql/02-dlp-ai-events-timeline.kql) adds the device-side timeline.
 
-![Advanced hunting](images/part-4/p4-08-advanced-hunting-kql.png)
-*Microsoft Defender portal: the timeline query in Advanced hunting.*
+<!-- pending-screenshot images/part-4/p4-08-advanced-hunting-kql.png | Advanced hunting | *Microsoft Defender portal: the timeline query in Advanced hunting.* -->
 </details>
 
 ---

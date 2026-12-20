@@ -34,16 +34,14 @@ Run the remediation script in WhatIf mode first:
   -WhatIfMode
 ```
 
-![WhatIf output](images/part-5/p5-01-remediation-whatif.png)
-*PowerShell 7: the remediation script in WhatIf mode.*
+<!-- pending-screenshot images/part-5/p5-01-remediation-whatif.png | WhatIf output | *PowerShell 7: the remediation script in WhatIf mode.* -->
 
 Run it again without `-WhatIfMode` to apply the changes.
 
 **In the portal instead:** site → **Settings** (gear) → **Site permissions** → remove *Everyone except external users* from Members and add the
 approved developer group. Then SharePoint admin center → **Active sites** → *AI Playground Demo* → **Sharing** → **Only people in your organization**.
 
-![Members after remediation](images/part-5/p5-02-site-members-after.png)
-*SharePoint: only the approved group has access.*
+<!-- pending-screenshot images/part-5/p5-02-site-members-after.png | Members after remediation | *SharePoint: only the approved group has access.* -->
 
 ## Step 3: Move the secret to Key Vault
 
@@ -54,8 +52,7 @@ Key Vault instead. If you skipped it in Part 2:
 ./scripts/07-Create-Sample-KeyVault-Secret.ps1 -KeyVaultName "<keyVaultName>"
 ```
 
-![Secret in Key Vault](images/part-5/p5-03-keyvault-secret.png)
-*Azure portal: the fake secret stored in Key Vault.*
+<!-- pending-screenshot images/part-5/p5-03-keyvault-secret.png | Secret in Key Vault | *Azure portal: the fake secret stored in Key Vault.* -->
 
 ## Step 4: Block sensitive prompts in Microsoft Edge for Business
 
@@ -109,8 +106,25 @@ Test it: on the test device, copy the content of `Supplier_Payment_Details.txt` 
 Microsoft notes that some AI apps, including ChatGPT, can send content in encoded form, which can affect enforcement; if the paste isn't
 blocked there, try gemini.google.com. Policy changes can take about an hour to reach the device.
 
-![Paste blocked in Edge](images/part-5/p5-05-edge-paste-blocked.png)
-*Microsoft Edge for Business: the prompt is blocked before it leaves the browser.*
+<!-- pending-screenshot images/part-5/p5-05-edge-paste-blocked.png | Paste blocked in Edge | *Microsoft Edge for Business: the prompt is blocked before it leaves the browser.* -->
+
+### If the paste isn't blocked
+
+In the validation tenant (Microsoft 365 E5 developer subscription) the policy was saved and turned on, but Edge still allowed the paste
+several hours later, so this walkthrough has no screenshot of the block message yet. Check these points, roughly in this order:
+
+1. **Policy mode:** the policy is **turned on**. Simulation mode never blocks.
+2. **Scope:** the user on the test device is in the pilot group of the *All unmanaged AI apps* scope.
+3. **Browser profile:** Edge is signed in with the work account (Edge for Business), not a personal or guest profile.
+4. **Device and service:** the device is Intune-managed, and the Edge management service has created its policies. Check
+   `edge://policy` on the device (look for the data loss prevention settings, then **Reload policies**), and the sync status in the
+   Microsoft 365 admin center → **Settings** → **Microsoft Edge** → **Monitoring** → **Microsoft Purview DLP protections**.
+5. **Competing policies:** an older Endpoint DLP or one-click *DSPM for AI* policy that only audits can win over the Edge policy
+   (see the note above). In activity explorer, an *audit* event for the paste points to this.
+6. **App:** try gemini.google.com as well; ChatGPT can send content in encoded form.
+7. **Time:** allow at least an hour, sometimes more, after every policy change.
+
+If activity explorer shows no event at all, the policy hasn't reached the device yet.
 
 ## Step 5 (optional): Add Endpoint DLP for other browsers
 
@@ -126,8 +140,7 @@ if both apply, use **Block** (or **Block with override**) here too, or the Edge 
 3. Rule: **Content contains** → *Credit Card Number* and *IBAN*. Action: **Audit or restrict activities on devices** →
    **Paste to supported browsers** → **Block with override** for the *Unmanaged AI apps* group.
 
-![Endpoint DLP paste rule](images/part-5/p5-06-endpoint-dlp-paste.png)
-*Microsoft Purview portal: Paste to supported browsers for the AI domain group.*
+<!-- pending-screenshot images/part-5/p5-06-endpoint-dlp-paste.png | Endpoint DLP paste rule | *Microsoft Purview portal: Paste to supported browsers for the AI domain group.* -->
 
 <details>
 <summary>PowerShell alternative: a simulation policy for the leaked credential</summary>
@@ -158,14 +171,12 @@ See also [`policies/purview-dlp-ai-edge-policy-template.ps1`](../../policies/pur
 DSPM → **Discover** → **Activity explorer**. Filter on the demo user: you should see the blocked text upload or paste,
 the app and the matched SIT.
 
-![Activity explorer event](images/part-5/p5-07-activity-explorer-event.png)
-*Microsoft Purview portal: the blocked event in activity explorer.*
+<!-- pending-screenshot images/part-5/p5-07-activity-explorer-event.png | Activity explorer event | *Microsoft Purview portal: the blocked event in activity explorer.* -->
 
 Finally, run prompt 6 (remediation plan) from
 [`copilot-prompts/security-copilot-prompts.md`](../../copilot-prompts/security-copilot-prompts.md) to document the response.
 
-![Security Copilot remediation plan](images/part-5/p5-08-copilot-remediation-plan.png)
-*Security Copilot: the remediation plan.*
+<!-- pending-screenshot images/part-5/p5-08-copilot-remediation-plan.png | Security Copilot remediation plan | *Security Copilot: the remediation plan.* -->
 
 ## Step 7: Reset for the next run
 

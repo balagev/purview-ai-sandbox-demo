@@ -32,3 +32,6 @@ The planned screenshots for every part are listed in [SHOTLIST.md](SHOTLIST.md).
   *Microsoft Purview portal, January 2027*.
 
 The images used in the blog articles are copies of the same files, converted to WebP.
+
+Screenshots that don't exist yet are kept as HTML comments, so GitHub shows no broken images. After adding images, run
+`python tools/walkthrough-images.py` from the repository root to show them (it also hides any that are still missing).
