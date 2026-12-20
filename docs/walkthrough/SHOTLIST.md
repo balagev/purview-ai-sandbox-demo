@@ -1,0 +1,75 @@
+# Screenshot shot list
+
+Take these screenshots while you build and run the demo. Save each one as `images/part-N/<ID>.png`.
+**Blog** means the screenshot is also used in the article (as a WebP copy). The others appear only in the walkthrough.
+Menu paths are as of December 2026 and can differ slightly in your tenant.
+
+Before you start, read the conventions in the [walkthrough README](README.md) (window size, redaction, captions).
+
+## Part 2: Build the scenario
+
+| ID | Where | What to show | Blog |
+| --- | --- | --- | --- |
+| `p2-01-azure-resource-group` | Azure portal → Resource groups → `rg-purview-ai-sandbox-demo` → Overview | The deployed resources: storage account, Key Vault, Log Analytics workspace | |
+| `p2-02-storage-containers` | Azure portal → storage account → Data storage → Containers | The four containers: `sandbox-docs`, `rag-datasets`, `fine-tune`, `security-logs` | |
+| `p2-03-sharepoint-site-library` | SharePoint → AI Playground Demo site → Documents | The library with the folders HR, Finance, Strategy, RAG-Datasets, FineTune, Config, Logs | ✔ |
+| `p2-04-config-file-fake-key` | SharePoint → Documents → Config → `fake_api_key_config.json` (preview) | The fake API key and the fake connection string in the file | ✔ |
+| `p2-05-site-members-broad-group` | SharePoint → AI Playground Demo → Settings (gear) → Site permissions | *Everyone except external users* in the Members group (the intentional oversharing) | ✔ |
+| `p2-06-purview-labels` | Purview portal → Information Protection → Sensitivity labels | The demo label taxonomy (Public, Internal, Confidential, Highly Confidential) | |
+| `p2-07-file-labeled-confidential` | SharePoint → Documents → Strategy (Sensitivity column visible) | `Internal_Strategy_Note.txt` or its Word copy showing the Confidential label | |
+| `p2-08-test-dataclassification` | PowerShell 7 (Security & Compliance) | `Test-DataClassification` output for `Supplier_Payment_Details.txt`: Credit Card Number and IBAN | |
+| `p2-09-edge-paste-blocked` | Microsoft Edge for Business on the test device → chatgpt.com | The block message when pasting the supplier payment details into the prompt (same image as `p5-05`) | ✔ |
+
+## Part 3: Discover the risk with DSPM
+
+| ID | Where | What to show | Blog |
+| --- | --- | --- | --- |
+| `p3-01-dspm-posture-objectives` | Purview portal → DSPM → Posture | The data security objectives, with *Prevent oversharing of sensitive data* visible | ✔ |
+| `p3-02-dra-create-custom` | Purview portal → DSPM → Discover → Data risk assessments → Create custom assessment | The wizard with the AI Playground Demo site selected as the data source | |
+| `p3-03-dra-results-site` | DSPM → Discover → Data risk assessments → custom assessment → AI Playground Demo | The site flyout with sensitive items and sharing details (Overview or Monitor tab) | ✔ |
+| `p3-04-credential-match` | Purview portal → Data classification → Content explorer → *SQL Server Connection String* → AI Playground Demo | `fake_api_key_config.json` listed as a match | ✔ |
+| `p3-05-activity-explorer-ai` | DSPM → Discover → Activity explorer → AI activities tab | The paste attempt to the AI site with *DLP rule matched* | ✔ |
+| `p3-06-ai-observability` | DSPM → AI observability | The agent inventory (if no agents exist in the demo tenant, skip this shot and say so in the article) | ✔ |
+| `p3-07-site-access-powershell` | PowerShell 7 terminal | Output of the *PowerShell alternative* in the walkthrough (members of the site's Members group) | |
+
+## Part 4: Investigate with Security Copilot
+
+| ID | Where | What to show | Blog |
+| --- | --- | --- | --- |
+| `p4-01-copilot-availability` | Security Copilot portal (securitycopilot.microsoft.com) → Settings → Plugins | The Microsoft Purview plugin turned on | |
+| `p4-02-dlp-alert-copilot-summary` | Purview portal → Data loss prevention → Alerts → the AI Playground alert | The embedded Security Copilot summary of the alert | ✔ |
+| `p4-03-copilot-risk-summary` | Security Copilot standalone → prompt 1 from `copilot-prompts/security-copilot-prompts.md` | The risk summary for the AI Playground site | ✔ |
+| `p4-04-copilot-timeline` | Security Copilot standalone → prompt 2 | The reconstructed timeline | ✔ |
+| `p4-05-triage-agent-setup` | Purview portal → Agents → Explore agents → DLP Triage Agent | The agent settings page (schedule, alert timeframe) | |
+| `p4-06-triage-agent-queue` | Purview portal → Data loss prevention → Alerts → toggle *Alert Triage Agent* | The *Needs attention* / *Less urgent* categories with the demo alert | ✔ |
+| `p4-07-defender-incident` | Defender portal → Investigation & response → Incidents & alerts → Incidents, filter *Service source: Data Loss Prevention* | The incident that groups the demo DLP alerts | ✔ |
+| `p4-08-advanced-hunting-kql` | Defender portal → Investigation & response → Hunting → Advanced hunting | `kql/07-sharepoint-ai-playground-activity-defender.kql` with results | |
+
+## Part 5: Respond and enforce guardrails
+
+| ID | Where | What to show | Blog |
+| --- | --- | --- | --- |
+| `p5-01-remediation-whatif` | PowerShell 7 terminal | `06-Restrict-AIPlayground-Access.ps1 -WhatIfMode` output | |
+| `p5-02-site-members-after` | SharePoint → AI Playground Demo → Site permissions | The Members group after remediation: approved group only | ✔ |
+| `p5-03-keyvault-secret` | Azure portal → Key Vault → Objects → Secrets | `demo-openai-key-fake` stored in Key Vault | |
+| `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text upload blocked, simulation mode | ✔ |
+| `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
+| `p5-06-endpoint-dlp-paste` | Purview portal → Data loss prevention → Policies → the Devices policy → rule actions (optional, needs device onboarding) | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
+| `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT | ✔ |
+| `p5-08-copilot-remediation-plan` | Security Copilot → prompt 6 (remediation plan) | The generated remediation plan | |
+
+## Part 6: Architecture
+
+| ID | Where | What to show | Blog |
+| --- | --- | --- | --- |
+| `p6-01-entra-agent-identities` | Microsoft Entra admin center → Agent ID → All agent identities | The list of agent identities (only if agents exist in the tenant) | ✔ |
+| `p6-02-ai-observability-policies` | Purview portal → DSPM → AI observability → an agent | The policies that govern the agent (reuse `p3-06` if there is only one agent) | |
+
+## Things to verify while capturing
+
+- **Credential detection:** in the validation run, `fake_api_key_config.json` matched *SQL Server Connection String*; the fake OpenAI key
+  matched nothing. If your tenant shows a different SIT, update the article caption.
+- **Paste to browser:** Endpoint DLP and Edge evaluate the pasted *text* against sensitive information types, not the label of the
+  source file. Use `Finance/Supplier_Payment_Details.txt` (Credit Card Number and IBAN), and paste into a supported AI app such as ChatGPT.
+- **Reset:** after the remediation shots in Part 5, run `scripts/09-Reset-Demo.ps1` if you need to retake Part 2 or Part 3 shots.
+- **Security Copilot:** confirm that Security Copilot is available in the tenant before Part 4 (included in Microsoft 365 E5/E7, or provisioned SCUs).

@@ -77,6 +77,12 @@ purview-ai-sandbox-demo/
     synthetic demo files
 ```
 
+## Step-by-step walkthrough with screenshots
+
+Each article in the series has a click-by-click walkthrough with screenshots and PowerShell alternatives in
+[`docs/walkthrough/`](docs/walkthrough/README.md). The planned screenshots are listed in
+[`docs/walkthrough/SHOTLIST.md`](docs/walkthrough/SHOTLIST.md).
+
 ## Quick start
 
 ### 1. Deploy Azure resources

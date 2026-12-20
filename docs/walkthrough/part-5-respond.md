@@ -1,0 +1,147 @@
+# Part 5 walkthrough: Respond and enforce guardrails
+
+Companion to [Responding to AI data risks](https://balagev.eu/posts/responding-to-ai-data-risks/) (Part 5).
+You fix the AI Playground and put the guardrails in place: checked detection, restricted access,
+the secret moved to Key Vault, and DLP for AI apps in Microsoft Edge for Business and on the endpoint.
+
+**Before you start:** complete the [Part 2 walkthrough](part-2-build-the-scenario.md). For the browser test you need an Intune-managed
+Windows test device with Microsoft Edge signed in with a work account; for the optional Endpoint DLP step the device must also be onboarded to Purview.
+
+[← Part 4 walkthrough](part-4-investigate.md) · [Walkthrough index](README.md) · [Part 6 →](part-6-architecture.md)
+
+---
+
+## Step 1: Check what DLP will detect
+
+Browser and endpoint controls evaluate the pasted text itself, not the label of the file it came from. Make sure the test data matches
+a sensitive information type before you build the policy:
+
+**In the portal:** Purview portal → **Data loss prevention** → **Classifiers** → **Sensitive info types** → *Credit Card Number* →
+**Test** → upload `Finance/Supplier_Payment_Details.txt`.
+
+**In PowerShell:** `Test-DataClassification`, as shown in [Part 2 walkthrough, step 6](part-2-build-the-scenario.md#step-6-prepare-the-paste-event).
+
+## Step 2: Restrict access to the AI Playground
+
+Run the remediation script in WhatIf mode first:
+
+```powershell
+./scripts/06-Restrict-AIPlayground-Access.ps1 `
+  -TenantName "<tenant>" `
+  -SiteUrl "https://<tenant>.sharepoint.com/sites/AI-Playground-Demo" `
+  -ApprovedPrincipalLoginName "ai-developers@<tenant>.onmicrosoft.com" `
+  -RemoveEveryoneExceptExternalUsers `
+  -WhatIfMode
+```
+
+![WhatIf output](images/part-5/p5-01-remediation-whatif.png)
+*PowerShell 7: the remediation script in WhatIf mode.*
+
+Run it again without `-WhatIfMode` to apply the changes.
+
+**In the portal instead:** site → **Settings** (gear) → **Site permissions** → remove *Everyone except external users* from Members and add the
+approved developer group. Then SharePoint admin center → **Active sites** → *AI Playground Demo* → **Sharing** → **Only people in your organization**.
+
+![Members after remediation](images/part-5/p5-02-site-members-after.png)
+*SharePoint: only the approved group has access.*
+
+## Step 3: Move the secret to Key Vault
+
+Delete `Config/fake_api_key_config.json` from the site (in a real incident you would also rotate the key) and keep the secret in
+Key Vault instead. If you skipped it in Part 2:
+
+```powershell
+./scripts/07-Create-Sample-KeyVault-Secret.ps1 -KeyVaultName "<keyVaultName>"
+```
+
+![Secret in Key Vault](images/part-5/p5-03-keyvault-secret.png)
+*Azure portal: the fake secret stored in Key Vault.*
+
+## Step 4: Block sensitive prompts in Microsoft Edge for Business
+
+Purview portal → **Data loss prevention** → **Policies** → **+ Create policy** → **Inline web traffic** → **Custom policy**:
+
+1. Name: *DEMO - Block sensitive data to unmanaged AI apps in Edge*.
+2. Where to apply: **Edge for Business** → **Adaptive app scopes** → **All unmanaged AI apps**, scoped to the demo users.
+3. Rule condition: **Content contains** → **Sensitive info types** → *Credit Card Number* and *International Banking Account Number (IBAN)*.
+4. Action: **Restrict browser and network activities** → **Text upload: Block** and **File upload: Block**.
+5. Alerts: send an alert every time the rule matches (the Part 4 investigation needs alerts).
+6. Mode: **Run the policy in simulation mode** first, check activity explorer, then **Turn it on**.
+   In block mode, included users can't open other browsers on managed devices, so scope the policy to a pilot group.
+
+Check the prerequisites in Microsoft's guide:
+[Help prevent sharing via Microsoft Edge for Business to unmanaged AI apps](https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge).
+
+![DLP policy for AI apps in Edge](images/part-5/p5-04-dlp-policy-edge-ai.png)
+*Microsoft Purview portal: the Edge for Business policy for unmanaged AI apps.*
+
+Test it: on the test device, copy the content of `Supplier_Payment_Details.txt` and paste it into chatgpt.com in Edge.
+
+![Paste blocked in Edge](images/part-5/p5-05-edge-paste-blocked.png)
+*Microsoft Edge for Business: the prompt is blocked before it leaves the browser.*
+
+## Step 5: Add Endpoint DLP for other browsers
+
+For onboarded devices, Endpoint DLP covers Edge, Chrome and Firefox (Chrome and Firefox need the Purview extension).
+
+1. Purview portal → **Settings** → **Data loss prevention** → **Endpoint DLP settings** → **Browser and domain restrictions to sensitive data** →
+   **Sensitive service domain groups** → create *Unmanaged AI apps* with `chatgpt.com`, `*.openai.com`, `gemini.google.com`, `chat.deepseek.com`.
+2. **Data loss prevention** → **Policies** → **+ Create policy** → custom → location **Devices**.
+3. Rule: **Content contains** → *Credit Card Number* and *IBAN*. Action: **Audit or restrict activities on devices** →
+   **Paste to supported browsers** → **Block with override** for the *Unmanaged AI apps* group.
+
+![Endpoint DLP paste rule](images/part-5/p5-06-endpoint-dlp-paste.png)
+*Microsoft Purview portal: Paste to supported browsers for the AI domain group.*
+
+<details>
+<summary>PowerShell alternative: a simulation policy for the leaked credential</summary>
+
+The Edge and endpoint browser settings above are portal-only. You can create the SharePoint and OneDrive part of the guardrail
+(credentials stored in files) with Security & Compliance PowerShell:
+
+```powershell
+./scripts/08-Connect-CompliancePowerShell.ps1 -AdminUpn "admin@<tenant>.onmicrosoft.com"
+
+New-DlpCompliancePolicy -Name "DEMO - Credentials in AI workspaces" `
+  -SharePointLocation "https://<tenant>.sharepoint.com/sites/AI-Playground-Demo" `
+  -Mode TestWithoutNotifications
+
+New-DlpComplianceRule -Name "DEMO - Block access to files with credentials" `
+  -Policy "DEMO - Credentials in AI workspaces" `
+  -ContentContainsSensitiveInformation @{ Name = "SQL Server Connection String"; minCount = "1" } `
+  -BlockAccess $true `
+  -GenerateAlert "admin@<tenant>.onmicrosoft.com"
+```
+
+Use the credential SIT that matched in the Part 3 walkthrough, and check the syntax with `Get-Command New-DlpComplianceRule -Syntax`.
+See also [`policies/purview-dlp-ai-edge-policy-template.ps1`](../../policies/purview-dlp-ai-edge-policy-template.ps1).
+</details>
+
+## Step 6: Check the result
+
+DSPM → **Discover** → **Activity explorer**. Filter on the demo user: you should see the blocked text upload or paste,
+the app and the matched SIT.
+
+![Activity explorer event](images/part-5/p5-07-activity-explorer-event.png)
+*Microsoft Purview portal: the blocked event in activity explorer.*
+
+Finally, run prompt 6 (remediation plan) from
+[`copilot-prompts/security-copilot-prompts.md`](../../copilot-prompts/security-copilot-prompts.md) to document the response.
+
+![Security Copilot remediation plan](images/part-5/p5-08-copilot-remediation-plan.png)
+*Security Copilot: the remediation plan.*
+
+## Step 7: Reset for the next run
+
+Remediation is one-way. To run the demo again, restore sharing and the intentional oversharing:
+
+```powershell
+./scripts/09-Reset-Demo.ps1 -TenantName "<tenant>" `
+  -SiteUrl "https://<tenant>.sharepoint.com/sites/AI-Playground-Demo" `
+  -ApprovedPrincipalLoginName "ai-developers@<tenant>.onmicrosoft.com" `
+  -IUnderstandThisCreatesIntentionalOversharing
+```
+
+---
+
+Next: [Part 6: architecture screens](part-6-architecture.md)
