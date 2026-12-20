@@ -16,7 +16,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | `p2-04-config-file-fake-key` | SharePoint → Documents → Config → `fake_api_key_config.json` (preview) | The fake API key and the fake connection string in the file | ✔ |
 | `p2-05-site-members-broad-group` | SharePoint → AI Playground Demo → Settings (gear) → Site permissions | *Everyone except external users* in the Members group (the intentional oversharing) | ✔ |
 | `p2-06-purview-labels` | Purview portal → Information Protection → Sensitivity labels | The label list (Public, General, Confidential and Highly Confidential with their sublabels; names vary by tenant) | |
-| `p2-07-file-labeled-confidential` | SharePoint → Documents → Strategy (Sensitivity column visible) | `Internal_Strategy_Note.docx` with the Confidential label (`.txt` files can't be labeled) | |
+| `p2-07-file-labeled-confidential` | SharePoint → Documents → Strategy (Sensitivity column visible) | `Internal_Strategy_Note.docx` with a Confidential label, for example *Confidential › All Employees* (`.txt` files can't be labeled) | |
 | `p2-08-test-dataclassification` | PowerShell 7 (Security & Compliance) | `Test-DataClassification` output for `Supplier_Payment_Details.txt`: Credit Card Number and IBAN | |
 | `p2-09-edge-paste-blocked` | Microsoft Edge for Business on the test device → chatgpt.com | The block message when pasting the supplier payment details into the prompt (same image as `p5-05`) | ✔ |
 

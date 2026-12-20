@@ -128,6 +128,8 @@ Create the other labels the same way. Check the syntax in your tenant with `Get-
 
 Then apply **Confidential** to `Strategy/Internal_Strategy_Note.docx`: select the file → **Details** (or open it in Word for the web) → **Sensitivity**.
 Labels work on Office and PDF files only, which is why the kit includes a Word copy of the `.txt` note.
+If *Confidential* has sublabels in your tenant (as in the default label set), you can't apply the parent label: pick a sublabel such as
+**Confidential › All Employees**.
 
 ![Strategy note labeled Confidential](images/part-2/p2-07-file-labeled-confidential.png)
 *SharePoint: the labeled strategy note.*
