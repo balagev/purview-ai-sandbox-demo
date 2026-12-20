@@ -159,8 +159,9 @@ Browser DLP only enforces the supported AI apps (for example ChatGPT, Gemini, De
 If the paste isn't blocked, check that no older DLP policy overrides the demo policy
 (see [Part 5 walkthrough, step 4](part-5-respond.md#step-4-block-sensitive-prompts-in-microsoft-edge-for-business)).
 
-![Paste blocked in Edge](images/part-2/p2-09-edge-paste-blocked.png)
-*Microsoft Edge for Business: the paste is blocked.*
+<!-- pending-screenshot images/part-2/p2-09-edge-paste-blocked.png | Paste blocked in Edge | *Microsoft Edge for Business: the paste is blocked.* -->
+
+If the paste goes through, see [If the paste isn't blocked](part-5-respond.md#if-the-paste-isnt-blocked) in the Part 5 walkthrough.
 
 ## Step 7: Store the secret correctly
 

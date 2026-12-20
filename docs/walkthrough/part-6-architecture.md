@@ -13,15 +13,13 @@ Take them only if the features are available in your demo tenant.
 Microsoft Entra admin center → **Agent ID** → **All agent identities**. Each agent has its own identity, sponsor and owner,
 so Conditional Access and audit can apply to it.
 
-![Agent identities](images/part-6/p6-01-entra-agent-identities.png)
-*Microsoft Entra admin center: agent identities.*
+<!-- pending-screenshot images/part-6/p6-01-entra-agent-identities.png | Agent identities | *Microsoft Entra admin center: agent identities.* -->
 
 ## AI control plane: AI observability
 
 Purview portal → **DSPM** → **AI observability** → select an agent to see its sensitive interactions and the policies that govern it.
 
-![AI observability for an agent](images/part-6/p6-02-ai-observability-policies.png)
-*Microsoft Purview portal: policies that govern an agent.*
+<!-- pending-screenshot images/part-6/p6-02-ai-observability-policies.png | AI observability for an agent | *Microsoft Purview portal: policies that govern an agent.* -->
 
 ## The full loop
 

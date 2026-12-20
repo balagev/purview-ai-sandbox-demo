@@ -16,8 +16,7 @@ so that audit and classification data is available. A custom data risk assessmen
 Purview portal → **DSPM**. If this is the first visit, complete **Getting started** (turn on auditing and analytics if prompted).
 The **Posture** page shows the data security objectives. Open **Prevent oversharing of sensitive data**.
 
-![DSPM objectives](images/part-3/p3-01-dspm-posture-objectives.png)
-*Microsoft Purview portal, DSPM: data security objectives.*
+<!-- pending-screenshot images/part-3/p3-01-dspm-posture-objectives.png | DSPM objectives | *Microsoft Purview portal, DSPM: data security objectives.* -->
 
 ## Step 2: Run a data risk assessment for the AI Playground
 
@@ -29,14 +28,12 @@ DSPM → **Discover** → **Data risk assessments** → **Create custom assessme
 4. Scan level: start with the default. Item-level scanning needs a one-time Entra app setup (see the wizard).
 5. Run the assessment and wait until the status shows **Completed**.
 
-![Create a custom data risk assessment](images/part-3/p3-02-dra-create-custom.png)
-*Microsoft Purview portal: creating the custom assessment.*
+<!-- pending-screenshot images/part-3/p3-02-dra-create-custom.png | Create a custom data risk assessment | *Microsoft Purview portal: creating the custom assessment.* -->
 
 Open the completed assessment and select the site. The flyout tabs show what was found (**Overview**, **Identify**),
 how to fix it (**Protect**) and how the site is shared (**Monitor**).
 
-![Data risk assessment results](images/part-3/p3-03-dra-results-site.png)
-*Microsoft Purview portal: assessment results for the AI Playground.*
+<!-- pending-screenshot images/part-3/p3-03-dra-results-site.png | Data risk assessment results | *Microsoft Purview portal: assessment results for the AI Playground.* -->
 
 <details>
 <summary>PowerShell alternative: who can access, who accessed</summary>
@@ -57,8 +54,7 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-14) -EndDate (Get-Date) `
   Select-Object CreationDate, UserIds, Operations
 ```
 
-![PowerShell output](images/part-3/p3-07-site-access-powershell.png)
-*PowerShell 7: members of the site's Members group.*
+<!-- pending-screenshot images/part-3/p3-07-site-access-powershell.png | PowerShell output | *PowerShell 7: members of the site's Members group.* -->
 </details>
 
 ## Step 3: Find the exposed credential
@@ -66,8 +62,7 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-14) -EndDate (Get-Date) `
 Purview portal → **Data classification** → **Content explorer**. Search the sensitive information types for the credential types
 (in the test tenant, the config file matched *SQL Server Connection String*), then drill into the *AI Playground Demo* site.
 
-![Credential match in content explorer](images/part-3/p3-04-credential-match.png)
-*Microsoft Purview portal: the config file matched a credential SIT.*
+<!-- pending-screenshot images/part-3/p3-04-credential-match.png | Credential match in content explorer | *Microsoft Purview portal: the config file matched a credential SIT.* -->
 
 > [!NOTE]
 > Credential SITs need an E5-level license. In the validation run the fake connection string matched *SQL Server Connection String*;
@@ -78,16 +73,14 @@ Purview portal → **Data classification** → **Content explorer**. Search the 
 DSPM → **Discover** → **Activity explorer** → **AI activities** tab. Filter on the demo user and the last 7 days.
 You should see the visit to the AI site and the paste attempt, with **DLP rule matched** once the Part 5 policies are in place.
 
-![AI activities in activity explorer](images/part-3/p3-05-activity-explorer-ai.png)
-*Microsoft Purview portal: AI activities in activity explorer.*
+<!-- pending-screenshot images/part-3/p3-05-activity-explorer-ai.png | AI activities in activity explorer | *Microsoft Purview portal: AI activities in activity explorer.* -->
 
 ## Step 5: Check AI observability
 
 DSPM → **AI observability**. This page lists AI agents with activity in the last 30 days, how many have sensitive interactions,
 and the policies that govern them. A fresh demo tenant may show no agents; in that case, skip this screenshot.
 
-![AI observability](images/part-3/p3-06-ai-observability.png)
-*Microsoft Purview portal: AI observability.*
+<!-- pending-screenshot images/part-3/p3-06-ai-observability.png | AI observability | *Microsoft Purview portal: AI observability.* -->
 
 ---
 
