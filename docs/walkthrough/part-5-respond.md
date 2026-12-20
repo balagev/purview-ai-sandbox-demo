@@ -74,6 +74,15 @@ Purview portal → **Data loss prevention** → **Policies** → **+ Create poli
 7. Mode: **Run the policy in simulation mode** first, check activity explorer, then **Turn it on**. Simulation mode doesn't block,
    so the block message in the next screenshot needs the policy turned on.
 
+![Apps step: All unmanaged AI apps and Edge for Business](images/part-5/p5-04a-cloud-apps-scope.png)
+*Microsoft Purview portal: where the policy applies.*
+
+![Rule conditions and actions](images/part-5/p5-04b-rule-conditions-actions.png)
+*Microsoft Purview portal: the rule with the payment SITs and the blocked text and file sharing.*
+
+![Policy mode: simulation](images/part-5/p5-04c-policy-mode.png)
+*Microsoft Purview portal: start in simulation mode.*
+
 Saving the policy makes the Microsoft Edge management service create the Edge configuration policies, Intune policies and
 security groups that activate it (this needs the Edge and Intune administrator roles). If Purview shows a sync error, resync in the
 Microsoft 365 admin center → **Settings** → **Microsoft Edge** → **Monitoring** → **Microsoft Purview DLP protections** → **Sync now**.
