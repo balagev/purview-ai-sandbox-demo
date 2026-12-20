@@ -68,4 +68,9 @@ if ($WhatIfMode) {
     Write-Host "Added $ApprovedPrincipalLoginName to $membersGroup"
 }
 
-Write-Host "Remediation completed."
+if ($WhatIfMode) {
+    Write-Host "WhatIf run completed. No changes were made."
+}
+else {
+    Write-Host "Remediation completed."
+}
