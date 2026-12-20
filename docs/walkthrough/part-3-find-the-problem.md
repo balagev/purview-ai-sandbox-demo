@@ -60,7 +60,8 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-14) -EndDate (Get-Date) `
 
 ## Step 3: Find the exposed credential
 
-Purview portal → **Data classification** → **Content explorer**. Search the sensitive information types for the credential types
+Purview portal → **Information Protection** → **Explorers** → **Content explorer** (in newer tenants it can appear as **Data explorer**).
+To see file names you need the **Content Explorer List Viewer** and **Content Explorer Content Viewer** role groups, even as an administrator. Search the sensitive information types for the credential types
 (in the test tenant, the config file matched *SQL Server Connection String*), then drill into the *AI Playground Demo* site.
 
 <!-- pending-screenshot images/part-3/p3-04-credential-match.png | Credential match in content explorer | *Microsoft Purview portal: the config file matched a credential SIT.* -->
