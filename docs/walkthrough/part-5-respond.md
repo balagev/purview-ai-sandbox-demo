@@ -80,9 +80,10 @@ Test it: on the test device, copy the content of `Supplier_Payment_Details.txt` 
 ![Paste blocked in Edge](images/part-5/p5-05-edge-paste-blocked.png)
 *Microsoft Edge for Business: the prompt is blocked before it leaves the browser.*
 
-## Step 5: Add Endpoint DLP for other browsers
+## Step 5 (optional): Add Endpoint DLP for other browsers
 
-For onboarded devices, Endpoint DLP covers Edge, Chrome and Firefox (Chrome and Firefox need the Purview extension).
+For devices onboarded to Purview, Endpoint DLP covers Edge, Chrome and Firefox (Chrome and Firefox need the Purview extension).
+Skip this step if Endpoint DLP isn't available in your tenant, for example in an E5 Developer tenant without device onboarding.
 
 1. Purview portal → **Settings** → **Data loss prevention** → **Endpoint DLP settings** → **Browser and domain restrictions to sensitive data** →
    **Sensitive service domain groups** → create *Unmanaged AI apps* with `chatgpt.com`, `*.openai.com`, `gemini.google.com`, `chat.deepseek.com`.

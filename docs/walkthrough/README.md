@@ -24,8 +24,9 @@ The planned screenshots for every part are listed in [SHOTLIST.md](SHOTLIST.md).
 - **File names:** `pN-NN-short-name.png` in `images/part-N/`, for example `images/part-2/p2-03-sharepoint-site-library.png`.
   The ID matches the shot list.
 - **Window:** browser window about 1600 × 900, zoom 100%, light theme. Crop to the part of the page that matters.
-- **Redact before committing:** tenant ID, subscription ID, real email addresses and profile photos, and anything that is not
-  part of the demo. Demo user names and the synthetic file content can stay.
+- **Redact before committing:** tenant and SharePoint names in URLs (`<tenant>.sharepoint.com`), custom domains and the account name in the
+  top-right corner, the subscription name and ID, the tenant ID, real email addresses, profile photos and personal names of test users.
+  The synthetic file content can stay.
 - **Never commit** a screenshot that shows a real secret, a real customer or a production tenant.
 - **Captions:** each image in the walkthrough has a one-line caption that names the portal and the month, for example
   *Microsoft Purview portal, January 2027*.

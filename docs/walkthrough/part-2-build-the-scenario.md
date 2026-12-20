@@ -25,6 +25,8 @@ From the repository folder:
 ./deploy/deploy-azure.ps1 -SubscriptionId "<subscription-id>" -ResourceGroupName "rg-purview-ai-sandbox-demo" -Location "westeurope"
 ```
 
+Any resource group name works; the walkthrough uses `rg-purview-ai-sandbox-demo`.
+
 ![Resource group with the demo resources](images/part-2/p2-01-azure-resource-group.png)
 *Azure portal: the deployed demo resources.*
 
@@ -124,7 +126,8 @@ New-LabelPolicy -Name "Demo label policy" -Labels "Demo-Confidential" -ExchangeL
 Create the other labels the same way. Check the syntax in your tenant with `Get-Command New-Label -Syntax`.
 </details>
 
-Then apply **Confidential** to the strategy note in the Strategy folder (save it as a Word document first if you want to label it in the browser).
+Then apply **Confidential** to `Strategy/Internal_Strategy_Note.docx`: select the file → **Details** (or open it in Word for the web) → **Sensitivity**.
+Labels work on Office and PDF files only, which is why the kit includes a Word copy of the `.txt` note.
 
 ![Strategy note labeled Confidential](images/part-2/p2-07-file-labeled-confidential.png)
 *SharePoint: the labeled strategy note.*
@@ -136,8 +139,9 @@ The browser controls check the **text** that is pasted, not the label of the fil
 *International Banking Account Number (IBAN)* types. Check the detection first:
 
 ```powershell
-./scripts/08-Connect-CompliancePowerShell.ps1 -AdminUpn "admin@<tenant>.onmicrosoft.com"
-Test-DataClassification -TextToClassify (Get-Content ./sample-data/generated/Finance/Supplier_Payment_Details.txt -Raw)
+Connect-IPPSSession -UserPrincipalName "admin@<tenant>.onmicrosoft.com"
+(Test-DataClassification -TextToClassify (Get-Content ./sample-data/generated/Finance/Supplier_Payment_Details.txt -Raw)).ClassificationResults |
+  Where-Object Count -gt 0 | Select-Object ClassificationName, ConfidenceLevel, Count | Format-Table
 ```
 
 ![Test-DataClassification output](images/part-2/p2-08-test-dataclassification.png)
