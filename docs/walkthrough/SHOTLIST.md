@@ -53,7 +53,8 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | `p5-02-site-members-after` | SharePoint → AI Playground Demo → Site permissions | The Members group after remediation: approved group only | ✔ |
 | `p5-03-keyvault-secret` | Azure portal → Key Vault → Objects → Secrets | `demo-openai-key-fake` stored in Key Vault | |
 | `p5-04a-cloud-apps-scope` | DLP policy wizard → **Apps** step | *All unmanaged AI apps* with the pilot group, and **Edge for Business** as the enforcement location | |
-| `p5-04b-rule-conditions-actions` | DLP policy wizard → **Advanced DLP rules** → edit the rule | Conditions (Credit Card Number, IBAN) and actions (text and file sharing to AI apps: Block) | |
+| `p5-04b-rule-conditions` | DLP policy wizard → **Advanced DLP rules** → edit the rule | Conditions: Credit Card Number and IBAN | |
+| `p5-04b2-rule-activities-actions` | Same rule, scrolled down | Activities (text and file sharing to cloud or AI apps) and the **Block** action | |
 | `p5-04c-policy-mode` | DLP policy wizard → **Policy mode** | *Run the policy in simulation mode* selected | |
 | `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text and file sharing blocked, policy mode | ✔ |
 | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
