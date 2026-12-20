@@ -34,7 +34,8 @@ Run the remediation script in WhatIf mode first:
   -WhatIfMode
 ```
 
-<!-- pending-screenshot images/part-5/p5-01-remediation-whatif.png | WhatIf output | *PowerShell 7: the remediation script in WhatIf mode.* -->
+![WhatIf output](images/part-5/p5-01-remediation-whatif.png)
+*PowerShell 7: the remediation script in WhatIf mode.*
 
 Run it again without `-WhatIfMode` to apply the changes.
 
@@ -52,7 +53,8 @@ Key Vault instead. If you skipped it in Part 2:
 ./scripts/07-Create-Sample-KeyVault-Secret.ps1 -KeyVaultName "<keyVaultName>"
 ```
 
-<!-- pending-screenshot images/part-5/p5-03-keyvault-secret.png | Secret in Key Vault | *Azure portal: the fake secret stored in Key Vault.* -->
+![Secret in Key Vault](images/part-5/p5-03-keyvault-secret.png)
+*Azure portal: the fake secret stored in Key Vault.*
 
 ## Step 4: Block sensitive prompts in Microsoft Edge for Business
 
@@ -82,6 +84,9 @@ Purview portal → **Data loss prevention** → **Policies** → **+ Create poli
 
 ![Policy mode: simulation](images/part-5/p5-04c-policy-mode.png)
 *Microsoft Purview portal: start in simulation mode.*
+
+![Policy mode: on](images/part-5/p5-04c2-policy-mode-on.png)
+*Microsoft Purview portal: turn the policy on for the block test.*
 
 Saving the policy makes the Microsoft Edge management service create the Edge configuration policies, Intune policies and
 security groups that activate it (this needs the Edge and Intune administrator roles). If Purview shows a sync error, resync in the

@@ -18,7 +18,8 @@ The **Posture** page shows the data security objectives. On the **Prevent oversh
 **View remediation plan**: the first action is a data risk assessment, which you create in the next step. Skip
 *Create a default sensitivity label*: a default label would label the demo files and hide the oversharing problem.
 
-<!-- pending-screenshot images/part-3/p3-01-dspm-posture-objectives.png | DSPM objectives | *Microsoft Purview portal, DSPM: data security objectives.* -->
+![DSPM objectives](images/part-3/p3-01-dspm-posture-objectives.png)
+*Microsoft Purview portal, DSPM: data security objectives.*
 
 ## Step 2: Run a data risk assessment for the AI Playground
 
@@ -31,7 +32,8 @@ DSPM → **Discover** → **Data risk assessments** → **Create custom assessme
 4. **Review and run:** select **Save and run**. The wizard has no user selection: the assessment checks oversharing across all users.
 5. Wait until the status shows **Completed**. This can take up to 48 hours.
 
-<!-- pending-screenshot images/part-3/p3-02-dra-create-custom.png | Create a custom data risk assessment | *Microsoft Purview portal: creating the custom assessment.* -->
+![Create a custom data risk assessment](images/part-3/p3-02-dra-create-custom.png)
+*Microsoft Purview portal: creating the custom assessment.*
 
 Open the completed assessment and select the site. The flyout tabs show what was found (**Overview**, **Identify**),
 how to fix it (**Protect**) and how the site is shared (**Monitor**).
@@ -57,7 +59,8 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-14) -EndDate (Get-Date) `
   Select-Object CreationDate, UserIds, Operations
 ```
 
-<!-- pending-screenshot images/part-3/p3-07-site-access-powershell.png | PowerShell output | *PowerShell 7: members of the site's Members group.* -->
+![PowerShell output](images/part-3/p3-07-site-access-powershell.png)
+*PowerShell 7: members of the site's Members group.*
 </details>
 
 ## Step 3: Find the exposed credential
