@@ -39,3 +39,16 @@ for md in sorted(ROOT.glob("*.md")):
     if changed:
         md.write_text("\n".join(out), encoding="utf-8")
         print(f"updated {md.name}")
+
+# Update the Done column and the status line in SHOTLIST.md
+shotlist = ROOT / "SHOTLIST.md"
+text = shotlist.read_text(encoding="utf-8")
+row = re.compile(r"^\| (✅|⬜) \| `(p(\d)-[\w-]+)` \|", re.M)
+def mark(m):
+    have = (ROOT / f"images/part-{m[3]}/{m[2]}.png").exists()
+    return f"| {'✅' if have else '⬜'} | `{m[2]}` |"
+text = row.sub(mark, text)
+done, total = text.count("| ✅ |"), text.count("| ✅ |") + text.count("| ⬜ |")
+text = re.sub(r"\*\*Status:\*\* \d+ of \d+ screenshots done", f"**Status:** {done} of {total} screenshots done", text)
+shotlist.write_text(text, encoding="utf-8")
+print(f"SHOTLIST.md: {done} of {total} screenshots done")
