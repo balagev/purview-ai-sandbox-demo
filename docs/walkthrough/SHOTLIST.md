@@ -83,7 +83,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 - **Reset:** after the remediation shots in Part 5, run `scripts/09-Reset-Demo.ps1` if you need to retake Part 2 or Part 3 shots.
 - **Security Copilot:** confirm that Security Copilot is available in the tenant before Part 4 (included in Microsoft 365 E5/E7, or provisioned SCUs).
   Shots `p4-01` to `p4-06` and `p5-08` depend on it.
-- **Defender data:** `p4-07` and `p4-08` need the Microsoft 365 connector of Defender for Cloud Apps, so that `CloudAppEvents` is populated.
+- **Defender data:** `p4-07` and `p4-08` need the Microsoft 365 connector of Defender for Cloud Apps with the **Microsoft 365 activities** component turned on (users/groups and files alone leave `CloudAppEvents` empty).
 - **Agents:** `p3-06`, `p6-01` and `p6-02` need AI agents in the tenant. Skip them if there are none.
 - **Order:** take the Part 2 and Part 3 shots first, while the tenant is in its "broken" state. Start the custom data risk assessment early:
   assessment results and content explorer indexing can take a few days. Then take the Part 5 remediation shots, and run

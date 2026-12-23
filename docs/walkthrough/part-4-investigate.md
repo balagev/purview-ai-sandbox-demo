@@ -70,6 +70,9 @@ Defender portal → **Investigation & response** → **Incidents & alerts** → 
 Defender portal → **Investigation & response** → **Hunting** → **Advanced hunting**. Paste
 [`kql/07-sharepoint-ai-playground-activity-defender.kql`](../../kql/07-sharepoint-ai-playground-activity-defender.kql)
 to see the activity in the AI Playground (it uses `CloudAppEvents` and needs no Sentinel).
+`CloudAppEvents` stays empty until the Microsoft 365 app connector has the **Microsoft 365 activities** component turned
+on: Defender portal → **System** → **Settings** → **SaaS security** (formerly *Cloud Apps*) → **App Connectors** →
+**Microsoft 365**. After you turn it on, activities from up to the past week appear within a few hours.
 With Microsoft Defender for Endpoint, [`kql/02-dlp-ai-events-timeline.kql`](../../kql/02-dlp-ai-events-timeline.kql) adds the device-side timeline.
 
 <!-- pending-screenshot images/part-4/p4-08-advanced-hunting-kql.png | Advanced hunting | *Microsoft Defender portal: the timeline query in Advanced hunting.* -->
