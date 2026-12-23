@@ -1,6 +1,6 @@
 # Part 4 walkthrough: Investigate with Security Copilot
 
-Companion to [From signals to storyline](https://balagev.eu/posts/from-signals-to-storyline/) (Part 4).
+Companion to *From signals to storyline* (Part 4, coming soon on [balagev.eu](https://balagev.eu)).
 You turn the scattered signals from Parts 2 and 3 into one investigation: embedded Security Copilot in Purview,
 the standalone Security Copilot prompts, the DLP Triage Agent, the Defender incident view and Advanced hunting.
 

@@ -1,6 +1,6 @@
 # Part 3 walkthrough: Discover the risk with DSPM
 
-Companion to [Finding the problem](https://balagev.eu/posts/finding-the-problem/) (Part 3).
+Companion to *Finding the problem* (Part 3, coming soon on [balagev.eu](https://balagev.eu)).
 You use Data Security Posture Management (DSPM) in the Microsoft Purview portal to find what the security team finds in the story:
 a sensitive data hotspot, oversharing, an exposed credential and AI-related activity.
 
