@@ -13,7 +13,12 @@ Take them only if the features are available in your demo tenant.
 Microsoft Entra admin center → **Agent ID** → **All agent identities**. Each agent has its own identity, sponsor and owner,
 so Conditional Access and audit can apply to it.
 
-<!-- pending-screenshot images/part-6/p6-01-entra-agent-identities.png | Agent identities | *Microsoft Entra admin center: agent identities.* -->
+![Agent identities](images/part-6/p6-01-entra-agent-identities.png)
+*Microsoft Entra admin center: agent identities.*
+
+The two inventories don't match. In the test tenant, Entra listed three agent identities (two created by hand, one from a
+Microsoft Foundry project), and none of them appeared in Purview AI observability. Purview reads the Agent 365 registry: an
+identity created by hand, or a Foundry agent without the Agent 365 integration, is not in it.
 
 ## AI control plane: AI observability
 
