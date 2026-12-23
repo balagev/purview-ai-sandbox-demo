@@ -4,7 +4,7 @@ Take these screenshots while you build and run the demo. Save each one as `image
 **Blog** means the screenshot is also used in the article (as a WebP copy). The others appear only in the walkthrough.
 Menu paths are as of December 2026 and can differ slightly in your tenant.
 
-**Status:** 20 of 39 screenshots done (✅ = the image is in `images/`).
+**Status:** 22 of 39 screenshots done (✅ = the image is in `images/`).
 
 Before you start, read the conventions in the [walkthrough README](README.md) (window size, redaction, captions).
 
@@ -31,7 +31,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p3-03-dra-results-site` | DSPM → Discover → Data risk assessments → custom assessment → AI Playground Demo | The site flyout with sensitive items and sharing details (Overview or Monitor tab) | ✔ |
 | ⬜ | `p3-04-credential-match` | Purview portal → Information Protection → Explorers → Content explorer (or Data explorer) → Sensitive info types → *SQL Server Connection String* → SharePoint → AI Playground Demo → Config | `app-connection-strings.txt` listed as a match (the `.json` file is never scanned) | ✔ |
 | ⬜ | `p3-05-activity-explorer-ai` | DSPM → Discover → Activity explorer → AI activities tab | The paste attempt to the AI site with *DLP rule matched* (an audit-only policy is enough for this shot) | ✔ |
-| ⬜ | `p3-06-ai-observability` | DSPM → AI observability | The agent inventory (if no agents exist in the demo tenant, skip this shot and say so in the article) | ✔ |
+| ✅ | `p3-06-ai-observability` | DSPM → AI observability | The agent inventory (if no agents exist in the demo tenant, skip this shot and say so in the article) | ✔ |
 | ✅ | `p3-07-site-access-powershell` | PowerShell 7 terminal | Output of the *PowerShell alternative* in the walkthrough (members of the site's Members group) | |
 
 ## Part 4: Investigate with Security Copilot
@@ -69,7 +69,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 
 | Done | ID | Where | What to show | Blog |
 | --- | --- | --- | --- | --- |
-| ⬜ | `p6-01-entra-agent-identities` | Microsoft Entra admin center → Agent ID → All agent identities | The list of agent identities (only if agents exist in the tenant) | ✔ |
+| ✅ | `p6-01-entra-agent-identities` | Microsoft Entra admin center → Agent ID → All agent identities | The list of agent identities (only if agents exist in the tenant) | ✔ |
 | ⬜ | `p6-02-ai-observability-policies` | Purview portal → DSPM → AI observability → an agent | The policies that govern the agent (reuse `p3-06` if there is only one agent) | |
 
 ## Things to verify while capturing
@@ -86,7 +86,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 - **Security Copilot:** confirm that Security Copilot is available in the tenant before Part 4 (included in Microsoft 365 E5/E7, or provisioned SCUs).
   Shots `p4-01` to `p4-06` and `p5-08` depend on it.
 - **Defender data:** `p4-07` and `p4-08` need the Microsoft 365 connector of Defender for Cloud Apps with the **Microsoft 365 activities** component turned on (users/groups and files alone leave `CloudAppEvents` empty).
-- **Agents:** `p3-06`, `p6-01` and `p6-02` need AI agents in the tenant. Skip them if there are none.
+- **Agents:** `p3-06`, `p6-01` and `p6-02` need AI agents in the tenant. AI observability (Agent 365) also lists catalog agents, but Entra agent identities created by hand or Foundry agents without the Agent 365 integration may be missing from it.
 - **Order:** take the Part 2 and Part 3 shots first, while the tenant is in its "broken" state. Start the custom data risk assessment early:
   assessment results and content explorer indexing can take a few days. Then take the Part 5 remediation shots, and run
   `scripts/09-Reset-Demo.ps1` if you need to retake earlier shots.

@@ -89,9 +89,12 @@ You should see the visit to the AI site and the paste attempt, with **DLP rule m
 ## Step 5: Check AI observability
 
 DSPM → **AI observability**. This page lists AI agents with activity in the last 30 days, how many have sensitive interactions,
-and the policies that govern them. A fresh demo tenant may show no agents; in that case, skip this screenshot.
+and the policies that govern them. The inventory comes from Agent 365 (*Powered by A365*), so even a demo tenant can list
+hundreds of agents: catalog agents that any user can turn on are counted too (670 in the test tenant, none built for the demo).
+Agents that exist only as Microsoft Entra agent identities don't necessarily appear here (see Part 6).
 
-<!-- pending-screenshot images/part-3/p3-06-ai-observability.png | AI observability | *Microsoft Purview portal: AI observability.* -->
+![AI observability](images/part-3/p3-06-ai-observability.png)
+*Microsoft Purview portal: AI observability.*
 
 ---
 
