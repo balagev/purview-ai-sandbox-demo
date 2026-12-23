@@ -1,0 +1,4 @@
+# FAKE CONNECTION STRINGS FOR DEMO ONLY - DO NOT USE REAL SECRETS
+# App settings exported for the AI Playground prototype.
+azure_ai_endpoint="https://demo-ai-service.cognitiveservices.azure.com/"
+postgres_connection="Server=demo-postgres.contoso.local;User Id=demo_user;Password=ThisIsAFakePassword123!"

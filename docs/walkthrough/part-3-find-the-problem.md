@@ -68,13 +68,15 @@ Search-UnifiedAuditLog -StartDate (Get-Date).AddDays(-14) -EndDate (Get-Date) `
 
 Purview portal → **Information Protection** → **Explorers** → **Content explorer** (in newer tenants it can appear as **Data explorer**).
 To see file names you need the **Content Explorer List Viewer** and **Content Explorer Content Viewer** role groups, even as an administrator. Search the sensitive information types for the credential types
-(in the test tenant, the config file matched *SQL Server Connection String*), then drill into the *AI Playground Demo* site.
+(in the test tenant, `Config/app-connection-strings.txt` matched *SQL Server Connection String*), then drill into the *AI Playground Demo* site.
 
 <!-- pending-screenshot images/part-3/p3-04-credential-match.png | Credential match in content explorer | *Microsoft Purview portal: the config file matched a credential SIT.* -->
 
 > [!NOTE]
 > Credential SITs need an E5-level license. In the validation run the fake connection string matched *SQL Server Connection String*;
 > the shortened fake OpenAI key matched nothing. Check your own tenant with `Test-DataClassification`.
+> `fake_api_key_config.json` never shows up here: SharePoint does not parse `.json` files, so Purview never scans their content.
+> A secret in a JSON, `.env` or similar config file stays invisible to content explorer and data risk assessments.
 > Classification results can differ between tenants and over time, as Microsoft updates the built-in types.
 
 ## Step 4: See the AI activity

@@ -43,7 +43,8 @@
   },
   "demoContent": {
     "pasteTest": "sample-data/generated/Finance/Supplier_Payment_Details.txt (matches Credit Card Number and IBAN)",
-    "secretFile": "sample-data/generated/Config/fake_api_key_config.json (matches SQL Server Connection String; the sk-demo key itself matches no built-in type)"
+    "secretFile": "sample-data/generated/Config/fake_api_key_config.json (matches SQL Server Connection String; the sk-demo key itself matches no built-in type)",
+    "secretFileIndexed": "sample-data/generated/Config/app-connection-strings.txt (same connection string; SharePoint does not parse .json, so only this copy is classified in the site)"
   },
   "demoNotes": [
     "Use fake demo files only.",
