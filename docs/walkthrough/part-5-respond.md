@@ -116,18 +116,25 @@ blocked there, try gemini.google.com. Policy changes can take about an hour to r
 ### If the paste isn't blocked
 
 In the validation tenant (Microsoft 365 E5 developer subscription) the policy was saved and turned on, but Edge still allowed the paste
-several hours later, so this walkthrough has no screenshot of the block message yet. Check these points, roughly in this order:
+three days later, so this walkthrough has no screenshot of the block message. The Edge configuration and Intune policies were created
+and applied, the test user was signed in to an Edge work profile, and pay-as-you-go billing was active, yet `edge://policy` never showed
+a policy with the source **Cloud**: the Edge management service didn't deliver the Purview policy to the browser. Check these points,
+roughly in this order:
 
 1. **Policy mode:** the policy is **turned on**. Simulation mode never blocks.
 2. **Scope:** the user on the test device is in the pilot group of the *All unmanaged AI apps* scope.
 3. **Browser profile:** Edge is signed in with the work account (Edge for Business), not a personal or guest profile.
-4. **Device and service:** the device is Intune-managed, and the Edge management service has created its policies. Check
-   `edge://policy` on the device (look for the data loss prevention settings, then **Reload policies**), and the sync status in the
-   Microsoft 365 admin center → **Settings** → **Microsoft Edge** → **Monitoring** → **Microsoft Purview DLP protections**.
-5. **Competing policies:** an older Endpoint DLP or one-click *DSPM for AI* policy that only audits can win over the Edge policy
+4. **Device and service:** the device is Intune-managed, and the Edge management service has created its policies. Open
+   `edge://policy` on the device and select **Reload policies**: the Purview settings arrive as cloud policies, so at least one row
+   must show the source **Cloud**. If every row shows **Platform**, the browser hasn't received the policy, whatever the Purview portal
+   says. Then check the sync status in the Microsoft 365 admin center → **Settings** → **Microsoft Edge** → **Monitoring** →
+   **Microsoft Purview DLP protections**, and restart Edge after every sync.
+5. **Billing:** Purview pay-as-you-go billing is linked to an Azure subscription (Purview portal → **Settings** → **Account** →
+   **Azure resource links**). DLP for unmanaged AI apps in the browser is billed as *Data Security for Gen AI Applications*.
+6. **Competing policies:** an older Endpoint DLP or one-click *DSPM for AI* policy that only audits can win over the Edge policy
    (see the note above). In activity explorer, an *audit* event for the paste points to this.
-6. **App:** try gemini.google.com as well; ChatGPT can send content in encoded form.
-7. **Time:** allow at least an hour, sometimes more, after every policy change.
+7. **App:** try gemini.google.com as well; ChatGPT can send content in encoded form.
+8. **Time:** allow at least an hour, sometimes more, after every policy change.
 
 If activity explorer shows no event at all, the policy hasn't reached the device yet.
 
@@ -141,9 +148,19 @@ if both apply, use **Block** (or **Block with override**) here too, or the Edge 
 
 1. Purview portal → **Settings** → **Data loss prevention** → **Endpoint DLP settings** → **Browser and domain restrictions to sensitive data** →
    **Sensitive service domain groups** → create *Unmanaged AI apps* with `chatgpt.com`, `*.openai.com`, `gemini.google.com`, `chat.deepseek.com`.
-2. **Data loss prevention** → **Policies** → **+ Create policy** → custom → location **Devices**.
+2. **Data loss prevention** → **Policies** → **+ Create policy** → **Enterprise applications & devices** →
+   **Categories: Custom** → **Regulations: Custom policy** → **Admin units: Full directory** → location **Devices** only.
 3. Rule: **Content contains** → *Credit Card Number* and *IBAN*. Action: **Audit or restrict activities on devices** →
    **Paste to supported browsers** → **Block with override** for the *Unmanaged AI apps* group.
+
+> [!WARNING]
+> **Endpoint DLP needs its own license.** It's included in Microsoft 365 E5, Microsoft 365 E5 Compliance (Microsoft Purview Suite)
+> and Microsoft 365 Business Premium, but **not in the Microsoft 365 E5 developer subscription**. Without it, the **Devices** location
+> doesn't appear in the policy wizard, an existing Devices policy can't be edited in the portal, and the `-EndpointDlpLocation` and
+> `-EndpointDlpRestrictions` parameters are missing in PowerShell, even for a Global Administrator with the Compliance Administrator role.
+> A Defender for Endpoint or Enterprise Mobility + Security trial doesn't add it. In the validation tenant, the only Endpoint DLP policy
+> was the one-click *DSPM for AI: Detect sensitive info added to AI sites* policy, which DSPM for AI creates itself.
+> It audits pastes to AI sites, so the paste shows up in activity explorer as a *DLP rule match*, but it can't be switched to block.
 
 <!-- pending-screenshot images/part-5/p5-06-endpoint-dlp-paste.png | Endpoint DLP paste rule | *Microsoft Purview portal: Paste to supported browsers for the AI domain group.* -->
 

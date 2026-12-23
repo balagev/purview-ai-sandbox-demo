@@ -20,7 +20,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p2-06-purview-labels` | Purview portal → Information Protection → Sensitivity labels | The label list (Public, General, Confidential and Highly Confidential with their sublabels; names vary by tenant) | |
 | ✅ | `p2-07-file-labeled-confidential` | SharePoint → Documents → Strategy (Sensitivity column visible) | `Internal_Strategy_Note.docx` with a Confidential label, for example *Confidential › All Employees* (`.txt` files can't be labeled) | |
 | ✅ | `p2-08-test-dataclassification` | PowerShell 7 (Security & Compliance) | `Test-DataClassification` output for `Supplier_Payment_Details.txt`: Credit Card Number and IBAN | |
-| ⬜ | `p2-09-edge-paste-blocked` | Microsoft Edge for Business on the test device → chatgpt.com | The block message when pasting the supplier payment details into the prompt (same image as `p5-05`) | ✔ |
+| ⬜ | `p2-09-edge-paste-blocked` | Microsoft Edge for Business on the test device → chatgpt.com | The block message when pasting the supplier payment details into the prompt (same image as `p5-05`). Needs a working Edge or Endpoint DLP block, see *If the paste isn't blocked* in the Part 5 walkthrough | ✔ |
 
 ## Part 3: Discover the risk with DSPM
 
@@ -30,7 +30,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p3-02-dra-create-custom` | Purview portal → DSPM → Discover → Data risk assessments → Create custom assessment | The wizard with the AI Playground Demo site selected as the data source | |
 | ⬜ | `p3-03-dra-results-site` | DSPM → Discover → Data risk assessments → custom assessment → AI Playground Demo | The site flyout with sensitive items and sharing details (Overview or Monitor tab) | ✔ |
 | ⬜ | `p3-04-credential-match` | Purview portal → Information Protection → Explorers → Content explorer (or Data explorer) → Sensitive info types → *SQL Server Connection String* → SharePoint → AI Playground Demo → Config | `fake_api_key_config.json` listed as a match | ✔ |
-| ⬜ | `p3-05-activity-explorer-ai` | DSPM → Discover → Activity explorer → AI activities tab | The paste attempt to the AI site with *DLP rule matched* | ✔ |
+| ⬜ | `p3-05-activity-explorer-ai` | DSPM → Discover → Activity explorer → AI activities tab | The paste attempt to the AI site with *DLP rule matched* (an audit-only policy is enough for this shot) | ✔ |
 | ⬜ | `p3-06-ai-observability` | DSPM → AI observability | The agent inventory (if no agents exist in the demo tenant, skip this shot and say so in the article) | ✔ |
 | ✅ | `p3-07-site-access-powershell` | PowerShell 7 terminal | Output of the *PowerShell alternative* in the walkthrough (members of the site's Members group) | |
 
@@ -61,8 +61,8 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p5-04c2-policy-mode-on` | DLP policy → edit → **Policy mode** | *Turn the policy on immediately* selected (needed for the block test) | |
 | ✅ | `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text and file sharing blocked, policy mode | ✔ |
 | ⬜ | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
-| ⬜ | `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview.** Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
-| ⬜ | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT | ✔ |
+| ⬜ | `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview or the tenant has no Endpoint DLP license (not in the E5 developer subscription).** Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
+| ⬜ | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT (needs a working block) | ✔ |
 | ⬜ | `p5-08-copilot-remediation-plan` | Security Copilot → prompt 6 (remediation plan) | The generated remediation plan | |
 
 ## Part 6: Architecture
