@@ -1,6 +1,6 @@
 # Part 6: Architecture screens
 
-Companion to [Building an AI-ready data security architecture](https://balagev.eu/posts/building-an-ai-ready-data-security-architecture/) (Part 6).
+Companion to *Building an AI-ready data security architecture* (Part 6, coming soon on [balagev.eu](https://balagev.eu)).
 Part 6 is a design article, so there is no new configuration. These screens connect the architecture to what you can see in a tenant.
 Take them only if the features are available in your demo tenant.
 

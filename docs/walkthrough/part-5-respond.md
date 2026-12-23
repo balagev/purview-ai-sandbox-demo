@@ -1,6 +1,6 @@
 # Part 5 walkthrough: Respond and enforce guardrails
 
-Companion to [Responding to AI data risks](https://balagev.eu/posts/responding-to-ai-data-risks/) (Part 5).
+Companion to *Responding to AI data risks* (Part 5, coming soon on [balagev.eu](https://balagev.eu)).
 You fix the AI Playground and put the guardrails in place: checked detection, restricted access,
 the secret moved to Key Vault, and DLP for AI apps in Microsoft Edge for Business and on the endpoint.
 

@@ -1,6 +1,6 @@
 # Part 2 walkthrough: Build the scenario
 
-Companion to [The AI Sandbox Breach](https://balagev.eu/posts/the-ai-sandbox-breach/) (Part 2).
+Companion to *The AI Sandbox Breach* (Part 2, coming soon on [balagev.eu](https://balagev.eu)).
 You build the AI Playground exactly as it appears in the story: an Azure foundation, a SharePoint site full of
 synthetic sensitive files, a leaked fake API key, and intentional oversharing.
 
