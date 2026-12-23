@@ -46,7 +46,7 @@ approved developer group. Then SharePoint admin center → **Active sites** → 
 
 ## Step 3: Move the secret to Key Vault
 
-Delete `Config/fake_api_key_config.json` from the site (in a real incident you would also rotate the key) and keep the secret in
+Delete `Config/fake_api_key_config.json` and `Config/app-connection-strings.txt` from the site (in a real incident you would also rotate the key) and keep the secret in
 Key Vault instead. If you skipped it in Part 2:
 
 ```powershell

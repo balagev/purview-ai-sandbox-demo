@@ -104,6 +104,15 @@ This file is fake but represents content that is often copied into AI tools for 
 }
 '@ | Set-Content -Path (Join-Path $root "Config/fake_api_key_config.json") -Encoding UTF8
 
+# SharePoint does not parse .json files, so Purview never classifies the JSON above in the site.
+# The same fake connection string in a .txt file gives content explorer a credential match to show.
+@'
+# FAKE CONNECTION STRINGS FOR DEMO ONLY - DO NOT USE REAL SECRETS
+# App settings exported for the AI Playground prototype.
+azure_ai_endpoint="https://demo-ai-service.cognitiveservices.azure.com/"
+postgres_connection="Server=demo-postgres.contoso.local;User Id=demo_user;Password=ThisIsAFakePassword123!"
+'@ | Set-Content -Path (Join-Path $root "Config/app-connection-strings.txt") -Encoding UTF8
+
 @"
 TimeGenerated,User,Workspace,Action,Target,Result,Classification
 2026-01-15T22:47:02Z,Peter Demo,AI Playground,ClipboardPaste,chat.openai.com,Blocked,Confidential

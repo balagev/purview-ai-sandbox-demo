@@ -72,6 +72,8 @@ The script creates the site and the folders HR, Finance, Strategy, RAG-Datasets,
 *SharePoint: the AI Playground with the synthetic files.*
 
 Open `Config/fake_api_key_config.json`. This is the "leaked secret" from the story. It is fake.
+`Config/app-connection-strings.txt` holds the same fake connection string: SharePoint does not parse `.json` files, so
+Purview finds the credential only in the `.txt` copy (see Part 3, step 3).
 
 ![Fake API key in the config file](images/part-2/p2-04-config-file-fake-key.png)
 *SharePoint: the fake API key and connection string.*

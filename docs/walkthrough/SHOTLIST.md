@@ -29,7 +29,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p3-01-dspm-posture-objectives` | Purview portal → DSPM → Posture | The data security objectives, with *Prevent oversharing of sensitive data* visible | ✔ |
 | ✅ | `p3-02-dra-create-custom` | Purview portal → DSPM → Discover → Data risk assessments → Create custom assessment | The wizard with the AI Playground Demo site selected as the data source | |
 | ✅ | `p3-03-dra-results-site` | DSPM → Discover → Data risk assessments → custom assessment → AI Playground Demo | The site flyout with sensitive items and sharing details (Overview or Monitor tab) | ✔ |
-| ⬜ | `p3-04-credential-match` | Purview portal → Information Protection → Explorers → Content explorer (or Data explorer) → Sensitive info types → *SQL Server Connection String* → SharePoint → AI Playground Demo → Config | `fake_api_key_config.json` listed as a match | ✔ |
+| ⬜ | `p3-04-credential-match` | Purview portal → Information Protection → Explorers → Content explorer (or Data explorer) → Sensitive info types → *SQL Server Connection String* → SharePoint → AI Playground Demo → Config | `app-connection-strings.txt` listed as a match (the `.json` file is never scanned) | ✔ |
 | ⬜ | `p3-05-activity-explorer-ai` | DSPM → Discover → Activity explorer → AI activities tab | The paste attempt to the AI site with *DLP rule matched* (an audit-only policy is enough for this shot) | ✔ |
 | ⬜ | `p3-06-ai-observability` | DSPM → AI observability | The agent inventory (if no agents exist in the demo tenant, skip this shot and say so in the article) | ✔ |
 | ✅ | `p3-07-site-access-powershell` | PowerShell 7 terminal | Output of the *PowerShell alternative* in the walkthrough (members of the site's Members group) | |
@@ -74,7 +74,9 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 
 ## Things to verify while capturing
 
-- **Credential detection:** in the validation run, `fake_api_key_config.json` matched *SQL Server Connection String*; the fake OpenAI key
+- **Credential detection:** in the validation run, the fake connection string matched *SQL Server Connection String* (High) with
+  `Test-DataClassification`. In SharePoint only `app-connection-strings.txt` is classified, because SharePoint does not parse `.json`
+  files. The password must end with `"` or `;`, otherwise the type doesn't match. The fake OpenAI key
   matched nothing. If your tenant shows a different SIT, update the article caption.
 - **Paste to browser:** Endpoint DLP and Edge evaluate the pasted *text* against sensitive information types, not the label of the
   source file. Use `Finance/Supplier_Payment_Details.txt` (Credit Card Number and IBAN), and paste into a supported AI app such as ChatGPT.
