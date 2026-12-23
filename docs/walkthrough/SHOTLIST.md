@@ -4,7 +4,7 @@ Take these screenshots while you build and run the demo. Save each one as `image
 **Blog** means the screenshot is also used in the article (as a WebP copy). The others appear only in the walkthrough.
 Menu paths are as of December 2026 and can differ slightly in your tenant.
 
-**Status:** 19 of 39 screenshots done (✅ = the image is in `images/`).
+**Status:** 20 of 39 screenshots done (✅ = the image is in `images/`).
 
 Before you start, read the conventions in the [walkthrough README](README.md) (window size, redaction, captions).
 
@@ -28,7 +28,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | --- | --- | --- | --- | --- |
 | ✅ | `p3-01-dspm-posture-objectives` | Purview portal → DSPM → Posture | The data security objectives, with *Prevent oversharing of sensitive data* visible | ✔ |
 | ✅ | `p3-02-dra-create-custom` | Purview portal → DSPM → Discover → Data risk assessments → Create custom assessment | The wizard with the AI Playground Demo site selected as the data source | |
-| ⬜ | `p3-03-dra-results-site` | DSPM → Discover → Data risk assessments → custom assessment → AI Playground Demo | The site flyout with sensitive items and sharing details (Overview or Monitor tab) | ✔ |
+| ✅ | `p3-03-dra-results-site` | DSPM → Discover → Data risk assessments → custom assessment → AI Playground Demo | The site flyout with sensitive items and sharing details (Overview or Monitor tab) | ✔ |
 | ⬜ | `p3-04-credential-match` | Purview portal → Information Protection → Explorers → Content explorer (or Data explorer) → Sensitive info types → *SQL Server Connection String* → SharePoint → AI Playground Demo → Config | `fake_api_key_config.json` listed as a match | ✔ |
 | ⬜ | `p3-05-activity-explorer-ai` | DSPM → Discover → Activity explorer → AI activities tab | The paste attempt to the AI site with *DLP rule matched* (an audit-only policy is enough for this shot) | ✔ |
 | ⬜ | `p3-06-ai-observability` | DSPM → AI observability | The agent inventory (if no agents exist in the demo tenant, skip this shot and say so in the article) | ✔ |

@@ -38,7 +38,8 @@ DSPM → **Discover** → **Data risk assessments** → **Create custom assessme
 Open the completed assessment and select the site. The flyout tabs show what was found (**Overview**, **Identify**),
 how to fix it (**Protect**) and how the site is shared (**Monitor**).
 
-<!-- pending-screenshot images/part-3/p3-03-dra-results-site.png | Data risk assessment results | *Microsoft Purview portal: assessment results for the AI Playground.* -->
+![Data risk assessment results](images/part-3/p3-03-dra-results-site.png)
+*Microsoft Purview portal: assessment results for the AI Playground.*
 
 <details>
 <summary>PowerShell alternative: who can access, who accessed</summary>
