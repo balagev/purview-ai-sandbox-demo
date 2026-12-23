@@ -84,7 +84,8 @@ To see file names you need the **Content Explorer List Viewer** and **Content Ex
 DSPM → **Discover** → **Activity explorer** → **AI activities** tab. Filter on the demo user and the last 7 days.
 You should see the visit to the AI site and the paste attempt, with **DLP rule matched** once the Part 5 policies are in place.
 
-<!-- pending-screenshot images/part-3/p3-05-activity-explorer-ai.png | AI activities in activity explorer | *Microsoft Purview portal: AI activities in activity explorer.* -->
+![AI activities in activity explorer](images/part-3/p3-05-activity-explorer-ai.png)
+*Microsoft Purview portal: AI activities in activity explorer.*
 
 ## Step 5: Check AI observability
 
