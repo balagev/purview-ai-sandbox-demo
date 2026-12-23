@@ -70,7 +70,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | Done | ID | Where | What to show | Blog |
 | --- | --- | --- | --- | --- |
 | ✅ | `p6-01-entra-agent-identities` | Microsoft Entra admin center → Agent ID → All agent identities | The list of agent identities (only if agents exist in the tenant) | ✔ |
-| ⬜ | `p6-02-ai-observability-policies` | Purview portal → DSPM → AI observability → an agent | The policies that govern the agent (reuse `p3-06` if there is only one agent) | |
+| ⬜ | `p6-02-ai-observability-policies` | Purview portal → DSPM → AI observability → an agent | The policies that govern the agent (reuse `p3-06` if there is only one agent). Needs an Agent 365 license or trial for your own agents; skipped in the test tenant | |
 
 ## Things to verify while capturing
 
