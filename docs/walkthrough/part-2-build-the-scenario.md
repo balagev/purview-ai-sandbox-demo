@@ -161,13 +161,18 @@ Configure the Edge policy from the [Part 5 walkthrough, step 4](part-5-respond.m
 then run the paste test:
 
 1. On the Intune-managed test device, open `Supplier_Payment_Details.txt` and copy its content.
-2. In Microsoft Edge, signed in with the work account, open chatgpt.com and paste it into the prompt.
+2. In Microsoft Edge, signed in with the work account, open chatgpt.com and **sign in to ChatGPT** (a free account is enough).
+3. Paste the content into the prompt and send it.
+
+Sign in to the AI app before the test. Signed-out ChatGPT sends the prompt form-encoded (`Visa+4111+1111…`), Purview finds no
+sensitive information in that form, and the prompt goes through. The same text from a signed-in session is blocked.
 
 Browser DLP only enforces the supported AI apps (for example ChatGPT, Gemini, DeepSeek); Claude is not on that list.
 If the paste isn't blocked, check that no older DLP policy overrides the demo policy
 (see [Part 5 walkthrough, step 4](part-5-respond.md#step-4-block-sensitive-prompts-in-microsoft-edge-for-business)).
 
-<!-- pending-screenshot images/part-2/p2-09-edge-paste-blocked.png | Paste blocked in Edge | *Microsoft Edge for Business: the paste is blocked.* -->
+![Paste blocked in Edge](images/part-2/p2-09-edge-paste-blocked.png)
+*Microsoft Edge for Business: the paste is blocked.*
 
 If the paste goes through, see [If the paste isn't blocked](part-5-respond.md#if-the-paste-isnt-blocked) in the Part 5 walkthrough.
 
