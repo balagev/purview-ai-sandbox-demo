@@ -166,6 +166,8 @@ then run the paste test:
 
 Sign in to the AI app before the test. Signed-out ChatGPT sends the prompt form-encoded (`Visa+4111+1111…`), Purview finds no
 sensitive information in that form, and the prompt goes through. The same text from a signed-in session is blocked.
+Use ChatGPT for the demo. In the validation tenant Gemini wasn't blocked, even signed in: it sent the prompt to
+`geminiweb-pa.clients6.google.com`, an address the Edge policy didn't inspect. The audit-only *DSPM for AI* policy still logged the paste.
 
 Browser DLP only enforces the supported AI apps (for example ChatGPT, Gemini, DeepSeek); Claude is not on that list.
 If the paste isn't blocked, check that no older DLP policy overrides the demo policy
