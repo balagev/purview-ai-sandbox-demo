@@ -107,33 +107,40 @@ Check the prerequisites in Microsoft's guide:
 ![DLP policy for AI apps in Edge](images/part-5/p5-04-dlp-policy-edge-ai.png)
 *Microsoft Purview portal: the Edge for Business policy for unmanaged AI apps.*
 
-Test it: on the test device, copy the content of `Supplier_Payment_Details.txt` and paste it into chatgpt.com in Edge.
-Microsoft notes that some AI apps, including ChatGPT, can send content in encoded form, which can affect enforcement; if the paste isn't
-blocked there, try gemini.google.com. Policy changes can take about an hour to reach the device.
+Test it: on the test device, copy the content of `Supplier_Payment_Details.txt`, open chatgpt.com in Edge, **sign in to ChatGPT**,
+paste the text into the prompt and send it. Policy changes can take about an hour to reach the device.
 
-<!-- pending-screenshot images/part-5/p5-05-edge-paste-blocked.png | Paste blocked in Edge | *Microsoft Edge for Business: the prompt is blocked before it leaves the browser.* -->
+![Paste blocked in Edge](images/part-5/p5-05-edge-paste-blocked.png)
+*Microsoft Edge for Business: the prompt is blocked before it leaves the browser.*
 
 ### If the paste isn't blocked
 
-In the validation tenant (Microsoft 365 E5 developer subscription) the policy was saved and turned on, but Edge still allowed the paste
-three days later, so this walkthrough has no screenshot of the block message. The Edge configuration and Intune policies were created
-and applied, the test user was signed in to an Edge work profile, and pay-as-you-go billing was active, yet `edge://policy` never showed
-a policy with the source **Cloud**: the Edge management service didn't deliver the Purview policy to the browser. Check these points,
-roughly in this order:
+In the validation tenant (Microsoft 365 E5 developer subscription) the same paste went through for days before it was blocked.
+Two things were misleading:
+
+- **Signed-out ChatGPT.** Without a ChatGPT account, the prompt is sent form-encoded (`Visa+4111+1111…`, `%0A` for line breaks).
+  Edge did send it to Purview for a verdict, but Purview found no sensitive information in that form and allowed it.
+  `Test-DataClassification` confirms it: the encoded text matches nothing, the decoded text matches *Credit Card Number* and *IBAN*
+  with high confidence. Microsoft notes that some AI apps, including ChatGPT, can send content in encoded form. After signing in to
+  ChatGPT, the same paste was blocked.
+- **No *Cloud* rows in `edge://policy`.** The Purview settings for Edge didn't appear in `edge://policy` at all, not even after the
+  block worked. An empty list of cloud policies doesn't mean that the browser didn't receive the Purview policy.
+
+Check these points, roughly in this order:
 
 1. **Policy mode:** the policy is **turned on**. Simulation mode never blocks.
 2. **Scope:** the user on the test device is in the pilot group of the *All unmanaged AI apps* scope.
 3. **Browser profile:** Edge is signed in with the work account (Edge for Business), not a personal or guest profile.
-4. **Device and service:** the device is Intune-managed, and the Edge management service has created its policies. Open
-   `edge://policy` on the device and select **Reload policies**: the Purview settings arrive as cloud policies, so at least one row
-   must show the source **Cloud**. If every row shows **Platform**, the browser hasn't received the policy, whatever the Purview portal
-   says. Then check the sync status in the Microsoft 365 admin center → **Settings** → **Microsoft Edge** → **Monitoring** →
-   **Microsoft Purview DLP protections**, and restart Edge after every sync.
+4. **Device and service:** the device is Intune-managed, and the Edge management service has created its policies: Microsoft 365
+   admin center → **Settings** → **Microsoft Edge** → **Configuration policies** lists two *Purview - …* policies, and the security group
+   *Purview DLP browser protection - included users* contains the test user. The Edge management service needs an admin with the
+   **Edge Administrator** role to create and update these; it can take up to a day. Check the sync status under **Monitoring** →
+   **Microsoft Purview DLP protections**, and restart Edge after every sync. Don't rely on `edge://policy` here (see above).
 5. **Billing:** Purview pay-as-you-go billing is linked to an Azure subscription (Purview portal → **Settings** → **Account** →
    **Azure resource links**). DLP for unmanaged AI apps in the browser is billed as *Data Security for Gen AI Applications*.
 6. **Competing policies:** an older Endpoint DLP or one-click *DSPM for AI* policy that only audits can win over the Edge policy
    (see the note above). In activity explorer, an *audit* event for the paste points to this.
-7. **App:** try gemini.google.com as well; ChatGPT can send content in encoded form.
+7. **App:** sign in to the AI app. Signed-out ChatGPT sends the prompt form-encoded, and Purview allows it (see above).
 8. **Time:** allow at least an hour, sometimes more, after every policy change.
 
 If activity explorer shows no event at all, the policy hasn't reached the device yet.
