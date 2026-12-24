@@ -126,6 +126,20 @@ Two things were misleading:
 - **No *Cloud* rows in `edge://policy`.** The Purview settings for Edge didn't appear in `edge://policy` at all, not even after the
   block worked. An empty list of cloud policies doesn't mean that the browser didn't receive the Purview policy.
 
+One app wasn't blocked at all:
+
+- **Gemini.** Signed in or not, Gemini sent the prompt to `geminiweb-pa.clients6.google.com`, and Edge never asked Purview
+  for a verdict on that request. The list of app addresses comes from Microsoft's app catalog, so you can't add the new
+  address yourself. Activity explorer still showed the paste (*PastedToBrowser*) from the audit-only *DSPM for AI* policy.
+  To stop Gemini anyway, block the paste on the device with Endpoint DLP (step 5), or block the app
+  itself: mark Gemini as *Unsanctioned* in Defender for Cloud Apps (enforced through Defender for Endpoint), or add it to
+  the Edge `URLBlocklist` policy in Intune. Both of these block the whole app, not only sensitive content.
+
+> [!NOTE]
+> **Endpoint DLP is the better fix for Gemini, but this walkthrough can't show it.** It blocks the paste on the device, whatever
+> address the app sends the prompt to. The validation tenant (Microsoft 365 E5 developer subscription) doesn't include the
+> Endpoint DLP license, and it can't be bought as an add-on there, so the Endpoint DLP block isn't demonstrated in this series.
+
 Check these points, roughly in this order:
 
 1. **Policy mode:** the policy is **turned on**. Simulation mode never blocks.
@@ -140,7 +154,8 @@ Check these points, roughly in this order:
    **Azure resource links**). DLP for unmanaged AI apps in the browser is billed as *Data Security for Gen AI Applications*.
 6. **Competing policies:** an older Endpoint DLP or one-click *DSPM for AI* policy that only audits can win over the Edge policy
    (see the note above). In activity explorer, an *audit* event for the paste points to this.
-7. **App:** sign in to the AI app. Signed-out ChatGPT sends the prompt form-encoded, and Purview allows it (see above).
+7. **App:** use ChatGPT and sign in to it. Signed-out ChatGPT sends the prompt form-encoded, and Gemini isn't inspected
+   (see above).
 8. **Time:** allow at least an hour, sometimes more, after every policy change.
 
 If activity explorer shows no event at all, the policy hasn't reached the device yet.
