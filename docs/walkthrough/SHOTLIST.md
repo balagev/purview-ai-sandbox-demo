@@ -44,7 +44,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ⬜ | `p4-04-copilot-timeline` | Security Copilot standalone → prompt 2 | The reconstructed timeline | ✔ |
 | ⬜ | `p4-05-triage-agent-setup` | Purview portal → Agents → Explore agents → DLP Triage Agent | The agent settings page (schedule, alert timeframe) | |
 | ⬜ | `p4-06-triage-agent-queue` | Purview portal → Data loss prevention → Alerts → toggle *Alert Triage Agent* | The *Needs attention* / *Less urgent* categories with the demo alert | ✔ |
-| ✅ | `p4-07-defender-incident` | Defender portal → Investigation & response → Incidents & alerts → Incidents, filter *Service source: Data Loss Prevention* | The incident that groups the demo DLP alerts | ✔ |
+| ✅ | `p4-07-defender-incident` | Defender portal → Investigation & response → Incidents & alerts → Incidents, filter *Service source: Data Loss Prevention* | The incident created from the demo DLP alert | ✔ |
 | ✅ | `p4-07a-alert-tuning-dlp` | Defender portal → Settings → Microsoft Defender XDR → Alert tuning | The built-in rule *Set-As-Behavior - Data Loss Prevention (DLP) Alerts* with status *Disabled* (without this, DLP alerts never reach the Defender incident queue) | |
 | ⬜ | `p4-08-advanced-hunting-kql` | Defender portal → Investigation & response → Hunting → Advanced hunting | `kql/07-sharepoint-ai-playground-activity-defender.kql` with results | |
 

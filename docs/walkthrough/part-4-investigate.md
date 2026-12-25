@@ -73,7 +73,7 @@ Defender portal → **Investigation & response** → **Incidents & alerts** → 
 *Microsoft Defender portal: the built-in DLP alert tuning rule, turned off.*
 
 ![Defender incident](images/part-4/p4-07-defender-incident.png)
-*Microsoft Defender portal: the incident that groups the demo DLP alerts.*
+*Microsoft Defender portal: the DLP alert as an incident, with the matched sensitive info types.*
 
 <details>
 <summary>KQL alternative: Advanced hunting</summary>
