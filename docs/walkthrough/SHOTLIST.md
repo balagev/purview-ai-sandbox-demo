@@ -4,7 +4,7 @@ Take these screenshots while you build and run the demo. Save each one as `image
 **Blog** means the screenshot is also used in the article (as a WebP copy). The others appear only in the walkthrough.
 Menu paths are as of December 2026 and can differ slightly in your tenant.
 
-**Status:** 25 of 39 screenshots done (✅ = the image is in `images/`).
+**Status:** 27 of 40 screenshots done (✅ = the image is in `images/`).
 
 Before you start, read the conventions in the [walkthrough README](README.md) (window size, redaction, captions).
 
@@ -45,6 +45,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ⬜ | `p4-05-triage-agent-setup` | Purview portal → Agents → Explore agents → DLP Triage Agent | The agent settings page (schedule, alert timeframe) | |
 | ⬜ | `p4-06-triage-agent-queue` | Purview portal → Data loss prevention → Alerts → toggle *Alert Triage Agent* | The *Needs attention* / *Less urgent* categories with the demo alert | ✔ |
 | ⬜ | `p4-07-defender-incident` | Defender portal → Investigation & response → Incidents & alerts → Incidents, filter *Service source: Data Loss Prevention* | The incident that groups the demo DLP alerts | ✔ |
+| ✅ | `p4-07a-alert-tuning-dlp` | Defender portal → Settings → Microsoft Defender XDR → Alert tuning | The built-in rule *Set-As-Behavior - Data Loss Prevention (DLP) Alerts* with status *Disabled* (without this, DLP alerts never reach the Defender incident queue) | |
 | ⬜ | `p4-08-advanced-hunting-kql` | Defender portal → Investigation & response → Hunting → Advanced hunting | `kql/07-sharepoint-ai-playground-activity-defender.kql` with results | |
 
 ## Part 5: Respond and enforce guardrails
@@ -62,7 +63,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text and file sharing blocked, policy mode | ✔ |
 | ✅ | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
 | ⬜ | `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview or the tenant has no Endpoint DLP license (not in the E5 developer subscription).** Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
-| ⬜ | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT (needs a working block) | ✔ |
+| ✅ | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT (needs a working block) | ✔ |
 | ⬜ | `p5-08-copilot-remediation-plan` | Security Copilot → prompt 6 (remediation plan) | The generated remediation plan | |
 
 ## Part 6: Architecture
@@ -85,7 +86,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 - **Reset:** after the remediation shots in Part 5, run `scripts/09-Reset-Demo.ps1` if you need to retake Part 2 or Part 3 shots.
 - **Security Copilot:** confirm that Security Copilot is available in the tenant before Part 4 (included in Microsoft 365 E5/E7, or provisioned SCUs).
   Shots `p4-01` to `p4-06` and `p5-08` depend on it.
-- **Defender data:** `p4-07` and `p4-08` need the Microsoft 365 connector of Defender for Cloud Apps with the **Microsoft 365 activities** component turned on (users/groups and files alone leave `CloudAppEvents` empty).
+- **Defender data:** `p4-07` needs the built-in *Set-As-Behavior - Data Loss Prevention (DLP) Alerts* alert tuning rule turned off (see `p4-07a`) and a fresh paste after that. `p4-08` needs the Microsoft 365 connector of Defender for Cloud Apps with the **Microsoft 365 activities** component turned on (users/groups and files alone leave `CloudAppEvents` empty).
 - **Agents:** `p3-06`, `p6-01` and `p6-02` need AI agents in the tenant. AI observability (Agent 365) also lists catalog agents, but Entra agent identities created by hand or Foundry agents without the Agent 365 integration may be missing from it.
 - **Order:** take the Part 2 and Part 3 shots first, while the tenant is in its "broken" state. Start the custom data risk assessment early:
   assessment results and content explorer indexing can take a few days. Then take the Part 5 remediation shots, and run

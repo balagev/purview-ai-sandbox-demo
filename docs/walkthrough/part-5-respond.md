@@ -215,7 +215,8 @@ See also [`policies/purview-dlp-ai-edge-policy-template.ps1`](../../policies/pur
 DSPM → **Discover** → **Activity explorer**. Filter on the demo user: you should see the blocked text upload or paste,
 the app and the matched SIT.
 
-<!-- pending-screenshot images/part-5/p5-07-activity-explorer-event.png | Activity explorer event | *Microsoft Purview portal: the blocked event in activity explorer.* -->
+![Activity explorer event](images/part-5/p5-07-activity-explorer-event.png)
+*Microsoft Purview portal: the blocked event in activity explorer.*
 
 Finally, run prompt 6 (remediation plan) from
 [`copilot-prompts/security-copilot-prompts.md`](../../copilot-prompts/security-copilot-prompts.md) to document the response.
