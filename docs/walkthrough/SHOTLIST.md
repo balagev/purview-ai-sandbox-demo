@@ -29,7 +29,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p3-01-dspm-posture-objectives` | Purview portal → DSPM → Posture | The data security objectives, with *Prevent oversharing of sensitive data* visible | ✔ |
 | ✅ | `p3-02-dra-create-custom` | Purview portal → DSPM → Discover → Data risk assessments → Create custom assessment | The wizard with the AI Playground Demo site selected as the data source | |
 | ✅ | `p3-03-dra-results-site` | DSPM → Discover → Data risk assessments → custom assessment → AI Playground Demo | The site flyout with sensitive items and sharing details (Overview or Monitor tab) | ✔ |
-| ✅ | `p3-04-credential-match` | Purview portal → Information Protection → Explorers → Content explorer (or Data explorer) → Sensitive info types → *SQL Server Connection String* → SharePoint → AI Playground Demo → Config | `app-connection-strings.txt` listed as a match (the `.json` file is never scanned) | ✔ |
+| ✅ | `p3-04-credential-match` | Purview portal → Information Protection → Explorers → Data explorer (the new name of Content explorer; the portal still shows both) → Sensitive info types → *SQL Server Connection String* → SharePoint → AI Playground Demo → Config | `app-connection-strings.txt` listed as a match (the `.json` file is never scanned) | ✔ |
 | ✅ | `p3-05-activity-explorer-ai` | DSPM → Discover → Activity explorer → AI activities tab | The paste attempt to the AI site with *DLP rule matched* (an audit-only policy is enough for this shot) | ✔ |
 | ✅ | `p3-06-ai-observability` | DSPM → AI observability | The agent inventory (if no agents exist in the demo tenant, skip this shot and say so in the article) | ✔ |
 | ✅ | `p3-07-site-access-powershell` | PowerShell 7 terminal | Output of the *PowerShell alternative* in the walkthrough (members of the site's Members group) | |
@@ -89,5 +89,5 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 - **Defender data:** `p4-07` needs the built-in *Set-As-Behavior - Data Loss Prevention (DLP) Alerts* alert tuning rule turned off (see `p4-07a`) and a fresh paste after that. `p4-08` needs the Microsoft 365 connector of Defender for Cloud Apps with the **Microsoft 365 activities** component turned on (users/groups and files alone leave `CloudAppEvents` empty).
 - **Agents:** `p3-06`, `p6-01` and `p6-02` need AI agents in the tenant. AI observability (Agent 365) also lists catalog agents, but Entra agent identities created by hand or Foundry agents without the Agent 365 integration may be missing from it.
 - **Order:** take the Part 2 and Part 3 shots first, while the tenant is in its "broken" state. Start the custom data risk assessment early:
-  assessment results and content explorer indexing can take a few days. Then take the Part 5 remediation shots, and run
+  assessment results and data explorer indexing can take a few days. Then take the Part 5 remediation shots, and run
   `scripts/09-Reset-Demo.ps1` if you need to retake earlier shots.
