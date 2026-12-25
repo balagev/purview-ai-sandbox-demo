@@ -66,13 +66,14 @@ Defender portal → **Investigation & response** → **Incidents & alerts** → 
 > **No DLP incident at all?** Since October 2026 a built-in alert tuning rule, *Set-As-Behavior - Data Loss Prevention (DLP) Alerts*,
 > turns DLP signals into behaviors in Defender XDR: the alerts stay in the Purview portal, but no alert or incident appears in Defender.
 > The signals show up only in Advanced hunting (`BehaviorInfo`, `BehaviorEntities`). Turn the rule off in Defender portal →
-> **Settings** → **Microsoft Defender XDR** → **Alert tuning**, then repeat the paste from Part 5: the rule change doesn't apply to
+> **Settings** → **Microsoft Defender XDR** → **Alert tuning**, wait an hour or more, then repeat the paste from Part 5: the rule change doesn't apply to
 > earlier signals. See [Investigate DLP alerts with Microsoft Defender XDR](https://learn.microsoft.com/defender-xdr/dlp-investigate-alerts-defender).
 
 ![Alert tuning with the DLP rule turned off](images/part-4/p4-07a-alert-tuning-dlp.png)
 *Microsoft Defender portal: the built-in DLP alert tuning rule, turned off.*
 
-<!-- pending-screenshot images/part-4/p4-07-defender-incident.png | Defender incident | *Microsoft Defender portal: the incident that groups the demo DLP alerts.* -->
+![Defender incident](images/part-4/p4-07-defender-incident.png)
+*Microsoft Defender portal: the incident that groups the demo DLP alerts.*
 
 <details>
 <summary>KQL alternative: Advanced hunting</summary>
