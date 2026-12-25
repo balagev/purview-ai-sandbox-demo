@@ -70,7 +70,8 @@ Purview portal → **Information Protection** → **Explorers** → **Content ex
 To see file names you need the **Content Explorer List Viewer** and **Content Explorer Content Viewer** role groups, even as an administrator. Search the sensitive information types for the credential types
 (in the test tenant, `Config/app-connection-strings.txt` matched *SQL Server Connection String*), then drill into the *AI Playground Demo* site.
 
-<!-- pending-screenshot images/part-3/p3-04-credential-match.png | Credential match in content explorer | *Microsoft Purview portal: the config file matched a credential SIT.* -->
+![Credential match in data explorer](images/part-3/p3-04-credential-match.png)
+*Microsoft Purview portal: the exported connection strings file matched the SQL Server Connection String SIT in data explorer.*
 
 > [!NOTE]
 > Credential SITs need an E5-level license. In the validation run the fake connection string matched *SQL Server Connection String*;

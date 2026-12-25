@@ -86,7 +86,9 @@ on: Defender portal → **System** → **Settings** → **SaaS security** (forme
 **Microsoft 365**. After you turn it on, activities from up to the past week appear within a few hours.
 With Microsoft Defender for Endpoint, [`kql/02-dlp-ai-events-timeline.kql`](../../kql/02-dlp-ai-events-timeline.kql) adds the device-side timeline.
 
-<!-- pending-screenshot images/part-4/p4-08-advanced-hunting-kql.png | Advanced hunting | *Microsoft Defender portal: the timeline query in Advanced hunting.* -->
+![Advanced hunting](images/part-4/p4-08-advanced-hunting-kql.png)
+*Microsoft Defender portal: SharePoint activity in the AI Playground, from `CloudAppEvents` in Advanced hunting.*
+
 </details>
 
 ---
