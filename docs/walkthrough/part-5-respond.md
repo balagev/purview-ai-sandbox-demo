@@ -99,7 +99,7 @@ In block mode, included users can't open other browsers (and some AI apps in Chr
 > Endpoint DLP policy that only *audits* pastes to AI sites stops the demo policy from blocking. The one-click *DSPM for AI* policies
 > (for example *DSPM for AI: Detect sensitive info added to AI sites*) are a common case: they cover all users and all devices.
 > Exclude the demo users from such policies, or delete the policies if the tenant is only for testing. Check the remaining
-> auto-labeling policies and custom sensitive info types as well, so that they don't add noise to activity explorer and content explorer.
+> auto-labeling policies and custom sensitive info types as well, so that they don't add noise to activity explorer and data explorer.
 
 Check the prerequisites in Microsoft's guide:
 [Help prevent sharing via Microsoft Edge for Business to unmanaged AI apps](https://learn.microsoft.com/purview/dlp-create-policy-block-to-ai-via-edge).
