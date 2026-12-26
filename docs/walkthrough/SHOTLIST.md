@@ -4,7 +4,7 @@ Take these screenshots while you build and run the demo. Save each one as `image
 **Blog** means the screenshot is also used in the article (as a WebP copy). The others appear only in the walkthrough.
 Menu paths are as of December 2026 and can differ slightly in your tenant.
 
-**Status:** 30 of 40 screenshots done (✅ = the image is in `images/`).
+**Status:** 33 of 42 screenshots done (✅ = the image is in `images/`).
 
 Before you start, read the conventions in the [walkthrough README](README.md) (window size, redaction, captions).
 
@@ -62,9 +62,11 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p5-04c2-policy-mode-on` | DLP policy → edit → **Policy mode** | *Turn the policy on immediately* selected (needed for the block test) | |
 | ✅ | `p5-04-dlp-policy-edge-ai` | Purview portal → Data loss prevention → Policies → the Edge AI policy | The policy summary: Edge for Business, *All unmanaged AI apps*, text and file sharing blocked, policy mode | ✔ |
 | ✅ | `p5-05-edge-paste-blocked` | Edge for Business on the test device → chatgpt.com | The block message in the browser | ✔ |
-| ⬜ | `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview or the tenant has no Endpoint DLP license (not in the E5 developer subscription).** Purview portal → Data loss prevention → Policies → the Devices policy → rule actions | *Paste to supported browsers* set to *Block with override* for the AI domain group | |
+| ✅ | `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview or the tenant has no Endpoint DLP license (not in the E5 developer subscription).** Purview portal → Data loss prevention → Policies → the Devices policy → edit the rule → *Paste to supported browsers* → **Edit** | The *Generative AI Websites* group set to *Block* | |
 | ✅ | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT (needs a working block) | ✔ |
 | ⬜ | `p5-08-copilot-remediation-plan` | Security Copilot → prompt 6 (remediation plan) | The generated remediation plan | |
+| ✅ | `p5-09-endpoint-dlp-block-gemini` | **Optional, same requirements as `p5-06`.** Edge on the onboarded test device → gemini.google.com | The Endpoint DLP block message after the paste, with the empty prompt | |
+| ✅ | `p5-09a-endpoint-dlp-block-chatgpt` | Same device → chatgpt.com, signed out | The block message, with the *Log in* button visible | |
 
 ## Part 6: Architecture
 
@@ -80,7 +82,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
   files. The password must end with `"` or `;`, otherwise the type doesn't match. The fake OpenAI key
   matched nothing. If your tenant shows a different SIT, update the article caption.
 - **Paste to browser:** Endpoint DLP and Edge evaluate the pasted *text* against sensitive information types, not the label of the
-  source file. Use `Finance/Supplier_Payment_Details.txt` (Credit Card Number and IBAN), and paste into a supported AI app such as ChatGPT, **signed in** to the app: signed-out ChatGPT sends the prompt form-encoded, Purview finds no match in it and allows it.
+  source file. Use `Finance/Supplier_Payment_Details.txt` (Credit Card Number and IBAN), and paste into a supported AI app such as ChatGPT, **signed in** to the app: signed-out ChatGPT sends the prompt form-encoded, Purview finds no match in it and allows it. This applies to the Edge policy only: Endpoint DLP blocks the paste itself, so it also works signed out (see `p5-09a`).
 - **Existing policies:** before the paste test, review the DLP policies already in the tenant. An older Endpoint DLP policy
   (for example a one-click *DSPM for AI* policy that only audits) takes priority over the Edge policy and stops the block message.
 - **Reset:** after the remediation shots in Part 5, run `scripts/09-Reset-Demo.ps1` if you need to retake Part 2 or Part 3 shots.

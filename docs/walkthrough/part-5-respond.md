@@ -136,9 +136,9 @@ One app wasn't blocked at all:
   the Edge `URLBlocklist` policy in Intune. Both of these block the whole app, not only sensitive content.
 
 > [!NOTE]
-> **Endpoint DLP is the better fix for Gemini, but this walkthrough can't show it.** It blocks the paste on the device, whatever
-> address the app sends the prompt to. The validation tenant (Microsoft 365 E5 developer subscription) doesn't include the
-> Endpoint DLP license, and it can't be bought as an add-on there, so the Endpoint DLP block isn't demonstrated in this series.
+> **Endpoint DLP is the better fix for Gemini.** It checks the text at the moment of the paste, before the app sends anything, so
+> the address and the encoding of the request don't matter. In a second test tenant with full Microsoft 365 E5 licenses it blocked
+> the same paste in Gemini and in signed-out ChatGPT, the two cases that the Edge policy missed. See step 5.
 
 Check these points, roughly in this order:
 
@@ -160,31 +160,47 @@ Check these points, roughly in this order:
 
 If activity explorer shows no event at all, the policy hasn't reached the device yet.
 
-## Step 5 (optional): Add Endpoint DLP for other browsers
+## Step 5 (optional): Add Endpoint DLP for Gemini and other browsers
 
 For devices onboarded to Purview, Endpoint DLP covers Edge, Chrome and Firefox (Chrome and Firefox need the Purview extension).
+It also closes the gaps from step 4: Gemini and signed-out ChatGPT.
 Skip this step if your test devices aren't onboarded to Purview. Check the onboarded devices in Purview portal → **Settings** →
 **Device onboarding** → **Devices**.
 Remember that an Endpoint DLP policy takes priority over the Edge for Business policy from step 4 for the same users and activities:
 if both apply, use **Block** (or **Block with override**) here too, or the Edge block message won't appear.
 
-1. Purview portal → **Settings** → **Data loss prevention** → **Endpoint DLP settings** → **Browser and domain restrictions to sensitive data** →
-   **Sensitive service domain groups** → create *Unmanaged AI apps* with `chatgpt.com`, `*.openai.com`, `gemini.google.com`, `chat.deepseek.com`.
-2. **Data loss prevention** → **Policies** → **+ Create policy** → **Enterprise applications & devices** →
-   **Categories: Custom** → **Regulations: Custom policy** → **Admin units: Full directory** → location **Devices** only.
-3. Rule: **Content contains** → *Credit Card Number* and *IBAN*. Action: **Audit or restrict activities on devices** →
-   **Paste to supported browsers** → **Block with override** for the *Unmanaged AI apps* group.
+1. Purview portal → **Data loss prevention** → **Policies** → **+ Create policy** → **Enterprise applications & devices** →
+   **Categories: Custom** → **Regulations: Custom policy** → **Admin units: Full directory** → location **Devices** only,
+   scoped to your pilot user or group.
+2. Rule: **Content contains** → *Credit Card Number* and *IBAN*. Action: **Audit or restrict activities on devices** →
+   **Paste to supported browsers**. Leave the main setting **Off**: it applies to every other website.
+3. Under the same action, add a sensitive service domain group restriction: the built-in **Generative AI Websites** group with **Block**.
+   Microsoft maintains this group, so you don't need your own list of AI sites.
+4. Turn the policy on and wait until its **Policy sync status** is *Sync completed*. In the test this took about an hour, and a paste
+   before that went through. The device can need some more time to get the policy; restart Edge before you test.
+
+![Endpoint DLP paste rule](images/part-5/p5-06-endpoint-dlp-paste.png)
+*Microsoft Purview portal: pasting to the Generative AI Websites group is blocked.*
+
+Test it: on the onboarded device, copy the content of `Supplier_Payment_Details.txt` and paste it into the prompt on gemini.google.com
+and chatgpt.com. You don't need to sign in or send the prompt. The block message appears within a few seconds, and the prompt stays empty.
+
+![Paste blocked in Gemini](images/part-5/p5-09-endpoint-dlp-block-gemini.png)
+*Microsoft Edge with Endpoint DLP: the paste into Gemini is blocked.*
+
+![Paste blocked in signed-out ChatGPT](images/part-5/p5-09a-endpoint-dlp-block-chatgpt.png)
+*Microsoft Edge with Endpoint DLP: the paste is blocked in ChatGPT, even without signing in.*
 
 > [!WARNING]
 > **Endpoint DLP needs its own license.** It's included in Microsoft 365 E5, Microsoft 365 E5 Compliance (Microsoft Purview Suite)
 > and Microsoft 365 Business Premium, but **not in the Microsoft 365 E5 developer subscription**. Without it, the **Devices** location
 > doesn't appear in the policy wizard, an existing Devices policy can't be edited in the portal, and the `-EndpointDlpLocation` and
 > `-EndpointDlpRestrictions` parameters are missing in PowerShell, even for a Global Administrator with the Compliance Administrator role.
-> A Defender for Endpoint or Enterprise Mobility + Security trial doesn't add it. In the validation tenant, the only Endpoint DLP policy
+> A Defender for Endpoint or Enterprise Mobility + Security trial doesn't add it. That's why the screenshots in this step come from
+> a second test tenant with full Microsoft 365 E5 licenses. In the developer tenant, the only Endpoint DLP policy
 > was the one-click *DSPM for AI: Detect sensitive info added to AI sites* policy, which DSPM for AI creates itself.
 > It audits pastes to AI sites, so the paste shows up in activity explorer as a *DLP rule match*, but it can't be switched to block.
 
-<!-- pending-screenshot images/part-5/p5-06-endpoint-dlp-paste.png | Endpoint DLP paste rule | *Microsoft Purview portal: Paste to supported browsers for the AI domain group.* -->
 
 <details>
 <summary>PowerShell alternative: a simulation policy for the leaked credential</summary>
