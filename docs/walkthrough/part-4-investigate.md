@@ -55,6 +55,11 @@ choose the policies, the alert timeframe, and whether it runs on a schedule. The
 When the agent has run, go to **Data loss prevention** → **Alerts** and switch the toggle to **Alert Triage Agent**.
 Alerts are grouped into **Needs attention**, **Less urgent** and **Not categorized**.
 
+> [!NOTE]
+> The agent triages alerts from Exchange, SharePoint, OneDrive, Teams and devices, and only from policies that are turned on, not from
+> simulation mode. Device alerts also need [evidence collection for file activities](https://learn.microsoft.com/purview/dlp-copy-matched-items-learn).
+> The Edge for Business policy from Part 5 isn't on the list, so don't expect its alert in the triaged queue.
+
 <!-- pending-screenshot images/part-4/p4-06-triage-agent-queue.png | Triage agent queue | *Microsoft Purview portal: the alert queue sorted by the Triage Agent.* -->
 
 ## Step 5: See the incident in Defender
