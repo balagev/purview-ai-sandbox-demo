@@ -65,7 +65,7 @@ Before you start, read the conventions in the [walkthrough README](README.md) (w
 | ✅ | `p5-06-endpoint-dlp-paste` | **Optional, skip if the test devices aren't onboarded to Purview or the tenant has no Endpoint DLP license (not in the E5 developer subscription).** Purview portal → Data loss prevention → Policies → the Devices policy → edit the rule → *Paste to supported browsers* → **Edit** | The *Generative AI Websites* group set to *Block* | |
 | ✅ | `p5-07-activity-explorer-event` | Purview portal → DSPM → Discover → Activity explorer | The blocked event with user, app and matched SIT (needs a working block) | ✔ |
 | ⬜ | `p5-08-copilot-remediation-plan` | Security Copilot → prompt 6 (remediation plan) | The generated remediation plan | |
-| ✅ | `p5-09-endpoint-dlp-block-gemini` | **Optional, same requirements as `p5-06`.** Edge on the onboarded test device → gemini.google.com | The Endpoint DLP block message after the paste, with the empty prompt | |
+| ✅ | `p5-09-endpoint-dlp-block-gemini` | **Optional, same requirements as `p5-06`.** Edge on the onboarded test device → gemini.google.com | The Endpoint DLP block message after the paste, with the empty prompt | ✔ |
 | ✅ | `p5-09a-endpoint-dlp-block-chatgpt` | Same device → chatgpt.com, signed out | The block message, with the *Log in* button visible | |
 
 ## Part 6: Architecture
