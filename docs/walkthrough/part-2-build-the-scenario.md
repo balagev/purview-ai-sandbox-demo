@@ -175,7 +175,7 @@ If the paste isn't blocked, check that no older DLP policy overrides the demo po
 (see [Part 5 walkthrough, step 4](part-5-respond.md#step-4-block-sensitive-prompts-in-microsoft-edge-for-business)).
 
 ![Paste blocked in Edge](images/part-2/p2-09-edge-paste-blocked.png)
-*Microsoft Edge for Business: the paste is blocked.*
+*Microsoft Edge for Business: the prompt is blocked before it is sent.*
 
 If the paste goes through, see [If the paste isn't blocked](part-5-respond.md#if-the-paste-isnt-blocked) in the Part 5 walkthrough.
 
