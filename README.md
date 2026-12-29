@@ -287,6 +287,7 @@ You are responsible for what you run in your tenant and subscription, including 
   license and preview status. Validate every step against current Microsoft documentation before running it.
 - The fake API key and password in `sample-data/` are intentionally shaped like secrets so that Purview classification
   and DLP can detect them. They are not valid credentials. GitHub secret scanning may still raise alerts for them.
+- I built and tested this kit in my own test tenants, with the help of AI (Claude) for scripts, documentation and review.
 - This is a personal project. It is not affiliated with or endorsed by Microsoft or my employer.
   Microsoft, Microsoft Purview, Security Copilot, Azure and SharePoint are trademarks of the Microsoft group of companies.
 
